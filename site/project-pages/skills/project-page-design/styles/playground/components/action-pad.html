@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动作面板 Action pad · playground</title>
+<meta name="description" content="project-page-skills · playground">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="pg-body">
+<section class="pg-sec"><div class="pg-wrap">
+  <h2>自己玩 · Play it yourself</h2><p class="pg-lead">点击画布后用方向键 / WASD 控制，Esc 重置。这里是纯前端玩具世界，用来演示“动作 → 下一帧”的交互壳；接入真实模型时监听 <code class="pg-mono">pp:pad</code> 事件即可。</p>
+  <div class="pg-panel"><header><span>Action-conditioned world</span><span class="pg-mono">8 × 5</span></header>
+    <div class="pg-body-in pg-pad" data-pp-pad>
+      <div><div class="pg-world" tabindex="0" role="application" aria-label="玩具世界：方向键移动 Toy world: arrow keys move"><i class="pg-agent"></i></div><p class="pg-readout" data-pad-out aria-live="polite">点击画布，用方向键开始 · click, then use arrow keys</p></div>
+      <div class="pg-dpad" role="group" aria-label="动作 Actions"><button type="button" data-act="up" aria-label="上 Up">↑</button><button type="button" data-act="left" aria-label="左 Left">←</button><button type="button" data-act="reset">RESET</button><button type="button" data-act="right" aria-label="右 Right">→</button><button type="button" data-act="down" aria-label="下 Down">↓</button></div>
+    </div></div>
+</div></section>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

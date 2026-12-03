@@ -30,6 +30,16 @@
 | `bibtex.html` | 代码块 + 复制按钮 | `data-pp-copy` |
 | `footer.html` | 致谢 + 模板来源说明 | — |
 
+## v2 新增组件
+
+| 文件 | 内容 | 行为 |
+| --- | --- | --- |
+| `logo-wall.html` | 机构 logo 占位栅格（请用你有权使用的 logo） | — |
+| `stat-strip.html` | 3–4 个大数字：回合数 / 场景 / 任务 / 机构 | — |
+| `lite-embed.html` | 点击前零网络请求的 YouTube / Bilibili 外链视频门面 | `data-pp-embed` |
+
+**Token 变体**：调研的 Bulma 系页面大多只在字体、链接色和圆角上不同，直接改 `--pp-font` / `--pp-accent` / `--pp-radius` 即可（例如 Open Sans + #00b803 链接色；Jost + 圆角 10px）。
+
 ## Do / Don't
 
 - ✅ 首屏控制在：标题、作者、按钮、teaser。

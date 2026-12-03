@@ -85,10 +85,15 @@ def adapter_project_pages(cat):
         links = [{"label": "Open style", "href": f"gallery/{s['id']}.html"}]
         if s.get("template"):
             links.append({"label": "Template \u2197", "href": f"skills/project-page-design/{s['template']}"})
+        for v in s.get("variants") or []:
+            links.append({"label": f"{v.get('name', v['id'])} \u2197",
+                          "href": f"skills/project-page-design/{v['file']}"})
         links.append({"label": "STYLE.md", "href": f"skills/project-page-design/styles/{s['id']}/STYLE.md"})
+        nvar = len(s.get("variants") or [])
+        extra = f" \u00b7 {nvar} variant" + ("s" if nvar != 1 else "") if nvar else ""
         items.append({"title": en, "zh": zh, "desc": s.get("desc", ""), "href": f"gallery/{s['id']}.html",
                       "thumb": thumb, "links": links,
-                      "meta": f"{len(s.get('components', []))} components \u00b7 1 full template"})
+                      "meta": f"{len(s.get('components', []))} components \u00b7 1 full template{extra}"})
     return items
 
 

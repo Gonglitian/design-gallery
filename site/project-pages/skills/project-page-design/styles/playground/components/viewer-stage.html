@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 查看器 Viewer stage · playground</title>
+<meta name="description" content="project-page-skills · playground">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="pg-body">
+<section class="pg-sec"><div class="pg-wrap">
+  <h2>拖动看 3D · Orbit the result</h2><p class="pg-lead">GLB 建议 &lt; 5&nbsp;MB；首次进入视口时才加载查看器脚本。</p>
+  <div class="pg-stage pg-viewer" data-model-scope>
+    <div class="pg-tools"><button class="pg-tool" type="button" data-model-ctl="rotate" aria-pressed="true">自动旋转 Rotate</button><button class="pg-tool" type="button" data-model-ctl="reset">重置 Reset</button></div>
+    <div class="pp-model" data-pp-model data-src="../../../shared/assets/cube.glb" data-alt="占位立方体 Placeholder cube"><span class="pp-model-hint">拖动旋转 · 滚轮缩放 · 双指缩放</span></div>
+    <div class="pg-stage-bar"><span>cube.glb · 1.5 KB</span><span>orbit · zoom · pan</span></div>
+  </div>
+</div></section>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

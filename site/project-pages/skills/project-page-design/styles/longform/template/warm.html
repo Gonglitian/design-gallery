@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="warm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暖色长文 — 占位标题</title>
+<meta name="description" content="project-page-skills · longform">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="lf-body">
+<a class="pp-skip" href="#main">跳到正文 Skip to content</a>
+<div class="lf-top"><a class="lf-brand" href="#">Lab Notes</a><nav aria-label="站点导航"><a href="#">Research</a><a href="#">Blog</a><a href="#">About</a></nav></div>
+<main id="main"><article class="lf-article lf-prose">
+  <p class="lf-kicker">研究 Research · 2026 年 12 月 3 日</p>
+  <h1 class="lf-title">我们的第一个通用策略：一个占位标题</h1>
+  <p class="lf-dek">一段 1–2 句的导语，告诉读者这篇文章的结论，而不是背景。</p>
+  <div class="lf-authors">作者一、作者二、作者三
+    <details><summary>以及另外 12 位作者</summary>作者四、作者五、作者六、作者七、作者八、作者九、作者十、作者十一、作者十二、作者十三、作者十四、作者十五</details></div>
+  <dl class="lf-meta-grid"><dt>Published</dt><dd>December 3, 2026</dd><dt>Contact</dt><dd>research@your-lab.example</dd><dt>Paper</dt><dd><a href="#">arXiv:0000.00000</a></dd></dl>
+  <details class="lf-toc" open><summary>目录 Contents</summary>
+    <nav data-pp-spy aria-label="目录"><ol>
+      <li><a href="#why">为什么需要通用策略</a></li>
+      <li><a href="#method">方法</a><ol><li><a href="#data">数据</a></li><li><a href="#model">模型</a></li></ol></li>
+      <li><a href="#results">结果</a></li><li><a href="#next">下一步</a></li>
+    </ol></nav></details>
+  <figure class="lf-figure is-wide"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-1.jpg" aria-label="占位视频 1 · placeholder clip 1"><source data-src="../../../shared/assets/clip-1.webm" type="video/webm"><source data-src="../../../shared/assets/clip-1.mp4" type="video/mp4"></video></div>
+    <figcaption><b>图 1 · Figure 1.</b> 开篇主视觉：一段最能代表成果的 rollout（占位）。</figcaption></figure>
+  <h2 id="why">为什么需要通用策略</h2>
+  <p>开头两段讲动机。长文风格的关键是：每一节第一句就是结论，读者扫小标题和首句就能看懂全文<label class="lf-sn-ref" for="sn1">1</label><input type="checkbox" id="sn1" class="lf-sn-toggle"><small class="lf-sn-body">旁注：宽屏显示在页边，窄屏点击展开。</small>。</p>
+  <p>第二段给出一个具体例子，比如“从洗衣篮里取出衣服并叠好”，而不是抽象地谈泛化。</p>
+  <div class="lf-callout"><p><b>要点 TL;DR：</b>一句话总结本文最重要的发现。</p></div>
+  <h2 id="method">方法</h2>
+  <h3 id="data">数据</h3>
+  <p>数据来源、规模、采集方式。可以配一张宽幅数据分布图。</p>
+  <figure class="lf-figure is-wide"><div class="lf-grid"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-2.jpg" aria-label="占位视频 2 · placeholder clip 2"><source data-src="../../../shared/assets/clip-2.webm" type="video/webm"><source data-src="../../../shared/assets/clip-2.mp4" type="video/mp4"></video></div><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-3.jpg" aria-label="占位视频 3 · placeholder clip 3"><source data-src="../../../shared/assets/clip-3.webm" type="video/webm"><source data-src="../../../shared/assets/clip-3.mp4" type="video/mp4"></video></div><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-4.jpg" aria-label="占位视频 4 · placeholder clip 4"><source data-src="../../../shared/assets/clip-4.webm" type="video/webm"><source data-src="../../../shared/assets/clip-4.mp4" type="video/mp4"></video></div></div>
+    <figcaption><b>图 2 · Figure 2.</b> 不同机器人平台上的数据示例（占位，1× 播放）。</figcaption></figure>
+  <h3 id="model">模型</h3>
+  <p>只讲直觉和关键设计，细节链接到论文。</p>
+  <div class="lf-code"><div class="lf-code-head"><span>python</span><button class="pp-copy" type="button" data-pp-copy="#code1">复制 Copy</button></div>
+<pre id="code1"><code>from your_package import Policy
+
+policy = Policy.from_pretrained("your-org/your-model")
+action = policy(observation, instruction="fold the towel")</code></pre></div>
+  <div class="lf-infocard"><h3>训练流程一览</h3><ol><li><mark>预训练</mark>：在大规模多机器人数据上学习通用表征。</li><li><mark>后训练</mark>：在高质量任务数据上微调。</li><li><mark>部署</mark>：以 50&nbsp;Hz 输出动作块。</li></ol></div>
+  <h2 id="results">结果</h2>
+  <p>按任务展示，读者用选项卡切换<sup><a href="#fn1" id="fr1">1</a></sup>：</p>
+  <div class="lf-tabs" data-pp-tabs>
+    <div role="tablist" aria-label="任务 Tasks">
+      <button role="tab" type="button" id="t1" aria-controls="p1" aria-selected="true">叠衣服 Laundry</button>
+      <button role="tab" type="button" id="t2" aria-controls="p2" aria-selected="false">收拾桌面 Bussing</button>
+      <button role="tab" type="button" id="t3" aria-controls="p3" aria-selected="false">装箱 Box</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-1.jpg" aria-label="占位视频 1 · placeholder clip 1"><source data-src="../../../shared/assets/clip-1.webm" type="video/webm"><source data-src="../../../shared/assets/clip-1.mp4" type="video/mp4"></video></div><p>任务说明。</p></div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-2.jpg" aria-label="占位视频 2 · placeholder clip 2"><source data-src="../../../shared/assets/clip-2.webm" type="video/webm"><source data-src="../../../shared/assets/clip-2.mp4" type="video/mp4"></video></div><p>任务说明。</p></div>
+    <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-4.jpg" aria-label="占位视频 4 · placeholder clip 4"><source data-src="../../../shared/assets/clip-4.webm" type="video/webm"><source data-src="../../../shared/assets/clip-4.mp4" type="video/mp4"></video></div><p>任务说明。</p></div>
+  </div>
+  <div class="pp-table-wrap"><table class="pp-table"><thead><tr><th scope="col">方法</th><th scope="col">Laundry</th><th scope="col">Bussing</th><th scope="col">Box</th></tr></thead>
+    <tbody><tr><th scope="row">Baseline</th><td>0.31</td><td>0.52</td><td>0.18</td></tr><tr class="is-ours"><th scope="row">Ours</th><td class="is-best">0.78</td><td class="is-best">0.86</td><td class="is-best">0.64</td></tr></tbody></table></div>
+  <p class="pp-cap">平均任务进度（占位数据）。</p>
+  <figure class="lf-bars" aria-label="任务进度 Task progress">
+  <h3>平均任务进度（%）</h3>
+  <div class="lf-bar"><span>Baseline A</span><i style="--v:38%"></i><b>38</b></div>
+  <div class="lf-bar"><span>Baseline B</span><i style="--v:52%"></i><b>52</b></div>
+  <div class="lf-bar is-ours"><span>Ours</span><i style="--v:81%"></i><b>81</b></div>
+  <figcaption>占位数据，每项 50 次试验。</figcaption></figure>
+  <h2 id="next">下一步</h2>
+  <p>坦诚地写局限和接下来要做的事。最后给出合作/招聘联系方式。</p>
+  <section class="lf-cite"><h2>引用 Citation</h2><p>如果这篇文章对你有帮助，请引用：</p>
+    <div class="pp-code"><button class="pp-copy" type="button" data-pp-copy="#bib-lf" style="float:right;margin:6px">复制 Copy</button><pre id="bib-lf"><code>@inproceedings{yourkey2026,
+  title     = {Project Name: A Short, Memorable Subtitle},
+  author    = {One, Author and Two, Author and Three, Author},
+  booktitle = {Conference on Robot Learning (CoRL)},
+  year      = {2026}
+}</code></pre></div></section>
+  <section class="lf-footnotes" aria-label="脚注"><ol><li id="fn1">脚注内容。<a href="#fr1" aria-label="返回正文">↩</a></li></ol></section>
+</article></main>
+<footer class="lf-footer"><span>© 2026 Your Lab</span><span>基于 project-page-skills（MIT）· 设计参考研究博客长文</span></footer>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

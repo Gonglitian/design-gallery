@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>提示词选择器 Prompt picker · playground</title>
+<meta name="description" content="project-page-skills · playground">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="pg-body">
+<section class="pg-sec"><div class="pg-wrap">
+  <h2>选一个提示词 · Pick a prompt</h2><p class="pg-lead">每个条目对应一段预渲染结果。点击切换，当前时间点保持不变，便于对比。</p>
+  <div class="pg-app" data-pp-switch>
+    <aside class="pg-panel"><header><span>Prompts</span><span>4</span></header>
+      <div class="pg-list" role="group" aria-label="提示词 Prompts">
+        <button type="button" data-switch-to="a" aria-pressed="true">a small robot arm folding a towel<small>fold · 4 s</small></button>
+        <button type="button" data-switch-to="b" aria-pressed="false">a mug on a cluttered desk<small>scene · 4 s</small></button>
+        <button type="button" data-switch-to="c" aria-pressed="false">a humanoid waving, studio light<small>character · 4 s</small></button>
+        <button type="button" data-switch-to="d" aria-pressed="false">a tiny city at night, drone view<small>world · 4 s</small></button>
+      </div></aside>
+    <div class="pg-stage"><div class="pp-stage">
+        <div data-switch-pane="a" class="is-active" data-caption="a small robot arm folding a towel"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-1.jpg" aria-label="占位视频 1 · placeholder clip 1"><source data-src="../../../shared/assets/clip-1.webm" type="video/webm"><source data-src="../../../shared/assets/clip-1.mp4" type="video/mp4"></video></div>
+        <div data-switch-pane="b" data-caption="a mug on a cluttered desk"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-2.jpg" aria-label="占位视频 2 · placeholder clip 2"><source data-src="../../../shared/assets/clip-2.webm" type="video/webm"><source data-src="../../../shared/assets/clip-2.mp4" type="video/mp4"></video></div>
+        <div data-switch-pane="c" data-caption="a humanoid waving, studio light"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-3.jpg" aria-label="占位视频 3 · placeholder clip 3"><source data-src="../../../shared/assets/clip-3.webm" type="video/webm"><source data-src="../../../shared/assets/clip-3.mp4" type="video/mp4"></video></div>
+        <div data-switch-pane="d" data-caption="a tiny city at night, drone view"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-4.jpg" aria-label="占位视频 4 · placeholder clip 4"><source data-src="../../../shared/assets/clip-4.webm" type="video/webm"><source data-src="../../../shared/assets/clip-4.mp4" type="video/mp4"></video></div></div>
+      <div class="pg-stage-bar"><code id="pg-cap" data-switch-caption aria-live="polite"></code><button class="pg-copy" type="button" data-pp-copy="#pg-cap">复制 Copy</button></div></div>
+  </div>
+</div></section>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

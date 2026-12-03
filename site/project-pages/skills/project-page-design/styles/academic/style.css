@@ -65,3 +65,14 @@
   .ac-pill { height: 36px; padding: 0 14px; font-size: 14px; }
   .ac-section { padding: 44px 0; }
 }
+
+/* ---------- v2 additions: logo wall, stat strip, lite embed ---------- */
+.ac-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; max-width: 880px; margin: 22px auto 0; }
+.ac-logos div { height: 44px; display: grid; place-items: center; border: 1px dashed var(--pp-hair); border-radius: var(--pp-radius-sm); color: var(--pp-ink2); font: 600 11px/1 var(--pp-mono); letter-spacing: .1em; }
+.ac-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ac-stats li { padding: 16px 18px; border-radius: var(--pp-radius); background: var(--ac-chip); text-align: center; }
+.ac-stats b { display: block; font-size: clamp(26px, 4vw, 38px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+.ac-stats span { display: block; margin-top: 4px; font-size: 14px; color: var(--pp-ink2); }
+.ac-embed { max-width: 860px; margin: 0 auto; }
+.ac-embed .pp-embed, .ac-embed iframe { box-shadow: var(--ac-shadow); }
+.ac-embed p { margin: 10px 0 0; text-align: center; color: var(--pp-ink2); font-size: 14px; }

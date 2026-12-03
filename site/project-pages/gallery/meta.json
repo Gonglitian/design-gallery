@@ -1,0 +1,16 @@
+{
+  "name": "Project Pages",
+  "description": "Reusable project-page styles and components for research / robot-learning pages.",
+  "entry": "gallery/index.html",
+  "rootRedirect": "index.html",
+  "styles": ["academic", "paper-minimal", "demo-grid", "apple", "cinematic", "longform", "playground"],
+  "stylePages": [
+    "gallery/academic.html", "gallery/paper-minimal.html", "gallery/demo-grid.html", "gallery/apple.html",
+    "gallery/cinematic.html", "gallery/longform.html", "gallery/playground.html"
+  ],
+  "requires": ["gallery/", "skills/project-page-design/", "docs/previews/"],
+  "optional": ["NOTICE.md", "docs/SURVEY.md"],
+  "export": "tools/export-site.sh <out-dir>",
+  "relativePaths": true,
+  "build": "none"
+}

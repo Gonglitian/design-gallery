@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法切换舞台 Method switcher · paper-minimal</title>
+<meta name="description" content="project-page-skills · paper-minimal">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="pm-body">
+<section class="pm-sec"><div class="pm-wide">
+  <h2>与基线对比 Comparisons</h2>
+  <div class="pm-switch" data-pp-switch>
+    <div class="pm-methods" role="group" aria-label="方法 Methods">
+      <button type="button" data-switch-to="ours" aria-pressed="true">Ours</button>
+      <button type="button" data-switch-to="b1" aria-pressed="false">Baseline A</button>
+      <button type="button" data-switch-to="b2" aria-pressed="false">Baseline B</button>
+      <button type="button" data-switch-to="gt" aria-pressed="false">Ground truth</button>
+    </div>
+    <div class="pp-stage" style="max-width:860px;margin:0 auto">
+      <div data-switch-pane="ours" class="is-active" data-caption="Ours：细节完整，无明显伪影。"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-1.jpg" aria-label="占位视频 1 · placeholder clip 1"><source data-src="../../../shared/assets/clip-1.webm" type="video/webm"><source data-src="../../../shared/assets/clip-1.mp4" type="video/mp4"></video></div>
+      <div data-switch-pane="b1" data-caption="Baseline A：远处出现模糊。"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-2.jpg" aria-label="占位视频 2 · placeholder clip 2"><source data-src="../../../shared/assets/clip-2.webm" type="video/webm"><source data-src="../../../shared/assets/clip-2.mp4" type="video/mp4"></video></div>
+      <div data-switch-pane="b2" data-caption="Baseline B：动作抖动，目标丢失。"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-3.jpg" aria-label="占位视频 3 · placeholder clip 3"><source data-src="../../../shared/assets/clip-3.webm" type="video/webm"><source data-src="../../../shared/assets/clip-3.mp4" type="video/mp4"></video></div>
+      <div data-switch-pane="gt" data-caption="Ground truth（真值）。"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-4.jpg" aria-label="占位视频 4 · placeholder clip 4"><source data-src="../../../shared/assets/clip-4.webm" type="video/webm"><source data-src="../../../shared/assets/clip-4.mp4" type="video/mp4"></video></div>
+    </div>
+    <p class="pm-cap" data-switch-caption aria-live="polite"></p>
+  </div>
+</div></section>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

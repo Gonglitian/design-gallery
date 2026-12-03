@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>策略控制台 Policy console · playground</title>
+<meta name="description" content="project-page-skills · playground">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="pg-body">
+<section class="pg-sec"><div class="pg-wrap">
+  <h2>选任务和策略 · Run a rollout</h2><p class="pg-lead">换成你自己的 rollout：每个 &lt;video&gt; 用 data-task / data-policy / data-result / data-sr / data-n / data-curve 描述自己。</p>
+  <div class="pg-app" data-pp-console>
+    <aside class="pg-panel"><header><span>Controls</span><span class="pg-mono" data-out="rate">1×</span></header>
+      <div class="pg-ctl">
+        <div class="pg-field"><label for="pg-task">任务 Task</label><select id="pg-task" data-ctl="task"><option value="pick">抓取 Pick</option><option value="fold">折叠 Fold</option></select></div>
+        <div class="pg-field"><label for="pg-pol">策略 Policy</label><select id="pg-pol" data-ctl="policy"><option value="ours">Ours</option><option value="base">Baseline</option></select></div>
+        <div class="pg-field"><span class="pg-lbl" id="pg-sp">倍速 Speed</span><select id="pg-speed" data-ctl="speed" aria-labelledby="pg-sp"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+      </div>
+      <div class="pg-metrics"><div class="pg-metric"><small>Result</small><b><span data-out="result" class="pp-badge">–</span></b></div><div class="pg-metric"><small>Success</small><b data-out="sr">–</b></div><div class="pg-metric"><small>Trials</small><b data-out="n">–</b></div></div>
+      <div class="pg-curve"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-label="学习曲线 Learning curve"><path class="pg-axis" d="M0 39.5H100"/><polyline data-out="curve" points="0,35 100,5"/></svg><small>success vs. steps</small></div>
+    </aside>
+    <div class="pg-stage"><div class="pg-clipbox">
+      <video data-clip data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-1.jpg" data-task="pick" data-policy="ours" data-result="ok" data-sr="92%" data-n="50" data-curve="0,36 20,28 40,18 60,12 80,8 100,5" aria-label="抓取 · Ours"><source data-src="../../../shared/assets/clip-1.webm" type="video/webm"><source data-src="../../../shared/assets/clip-1.mp4" type="video/mp4"></video>
+      <video data-clip data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-3.jpg" data-task="pick" data-policy="base" data-result="bad" data-sr="58%" data-n="50" data-curve="0,36 20,32 40,28 60,24 80,22 100,19" aria-label="抓取 · Baseline"><source data-src="../../../shared/assets/clip-3.webm" type="video/webm"><source data-src="../../../shared/assets/clip-3.mp4" type="video/mp4"></video>
+      <video data-clip data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-2.jpg" data-task="fold" data-policy="ours" data-result="ok" data-sr="84%" data-n="40" data-curve="0,37 20,30 40,22 60,16 80,12 100,9" aria-label="折叠 · Ours"><source data-src="../../../shared/assets/clip-2.webm" type="video/webm"><source data-src="../../../shared/assets/clip-2.mp4" type="video/mp4"></video>
+      <video data-clip data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-4.jpg" data-task="fold" data-policy="base" data-result="bad" data-sr="41%" data-n="40" data-curve="0,38 20,36 40,33 60,30 80,29 100,26" aria-label="折叠 · Baseline"><source data-src="../../../shared/assets/clip-4.webm" type="video/webm"><source data-src="../../../shared/assets/clip-4.mp4" type="video/mp4"></video>
+    </div><div class="pg-stage-bar"><span>rollout viewer</span><span>placeholder clips</span></div></div>
+  </div>
+</div></section>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

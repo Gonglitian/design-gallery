@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图表卡片 Chart card · cinematic</title>
+<meta name="description" content="project-page-skills · cinematic">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="cn-body">
+<main style="padding-bottom:60px"><section class="cn-sec" id="results"><div class="cn-wrap">
+  <p class="cn-eyebrow">Results</p><h2 class="cn-h2">更多数据，更好的泛化</h2>
+  <figure class="cn-chart">
+    <svg viewBox="0 0 720 320" role="img" aria-labelledby="cn-c-t cn-c-d"><title id="cn-c-t">缩放曲线 Scaling curves</title><desc id="cn-c-d">三条随数据量上升的占位曲线，Ours 最高。</desc>
+      <g stroke="rgba(246,246,239,.14)" stroke-width="1"><path d="M60 40H700M60 120H700M60 200H700M60 280H700"/></g>
+      <g fill="rgba(246,246,239,.5)" font-size="12" font-family="ui-monospace,monospace"><text x="10" y="284">0%</text><text x="10" y="204">25%</text><text x="10" y="124">50%</text><text x="10" y="44">75%</text><text x="60" y="306">10h</text><text x="340" y="306">100h</text><text x="640" y="306">1000h</text></g>
+      <path d="M60 270C200 255 340 220 700 150" fill="none" stroke="#7a7a74" stroke-width="3" stroke-linecap="round"/>
+      <path d="M60 262C200 230 340 170 700 96" fill="none" stroke="#c9c9c0" stroke-width="3" stroke-linecap="round"/>
+      <path d="M60 250C200 190 340 110 700 52" fill="none" stroke="#7ee0b0" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="700" cy="52" r="6" fill="#7ee0b0"/></svg>
+    <div class="cn-legend"><span><i style="background:#7ee0b0"></i>Ours</span><span><i style="background:#c9c9c0"></i>Baseline A</span><span><i style="background:#7a7a74"></i>Baseline B</span></div>
+    <figcaption><b>Figure.</b> 成功率随训练数据量的变化（占位数据）。写清横纵轴、单位和试验次数。</figcaption>
+  </figure>
+</div></section></main>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

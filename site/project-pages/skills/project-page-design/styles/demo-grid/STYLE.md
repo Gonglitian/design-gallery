@@ -30,6 +30,14 @@
 | `trajectory-plot.html` | 内联 SVG 轨道/曲线占位 + 图例（可换成 Plotly/图片） | — |
 | `resources.html` | 代码、数据、硬件、教程卡片 | — |
 
+## v2 新增组件
+
+| 文件 | 内容 | 行为 |
+| --- | --- | --- |
+| `qualitative-grid.html` | 行 = 任务、列 = 方法（Ours / Baselines）的定性对比矩阵，列头粘性，整体倍速，成功/失败徽章 | `data-pp-speed-scope` |
+
+用法：模板里放在指标表之前。列数由 `style="--cols:3"` 控制。
+
 ## Do / Don't
 
 - ✅ 每个任务都给失败案例，并在徽章里写“失败”而不只是红色。

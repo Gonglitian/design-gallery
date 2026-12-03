@@ -66,3 +66,11 @@
 .dg-footer { max-width: 980px; margin: 0 auto; padding: 24px 20px 40px; border-top: 1px solid var(--pp-hair); color: var(--pp-ink2); font-size: 14px; text-align: center; }
 
 .dg-section .pp-plot { max-width: 760px; }
+
+/* ---------- v2 addition: qualitative grid (rows = tasks, columns = methods) ---------- */
+.dg-qgrid { display: grid; grid-template-columns: 92px repeat(var(--cols, 3), minmax(0, 1fr)); gap: 8px var(--pp-gap); align-items: center; }
+.dg-qgrid .dg-qh { font-size: 13px; font-weight: 600; text-align: center; color: var(--pp-ink2); position: sticky; top: 0; background: var(--pp-bg); padding: 6px 0; z-index: 2; }
+.dg-qgrid .dg-qh.is-ours { color: var(--pp-accent); }
+.dg-qgrid .dg-qr { font-size: 13px; font-weight: 600; line-height: 1.25; }
+.dg-qgrid .pp-media { aspect-ratio: 4 / 3; }
+@media (max-width: 640px) { .dg-qgrid { grid-template-columns: 56px repeat(var(--cols, 3), minmax(0, 1fr)); gap: 6px; } .dg-qgrid .dg-qr, .dg-qgrid .dg-qh { font-size: 11px; } }

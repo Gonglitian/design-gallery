@@ -17,6 +17,11 @@
  *   data-pp-story          sticky storytelling: steps swap the sticky media
  *   data-pp-cta            sticky CTA visible while [data-pp-cta-zone] is on screen
  *   data-pp-toggle="#vid"  play / pause button for one video
+ *   data-pp-switch         pick one of several panes (methods / prompts); videos keep their time
+ *   data-pp-console        selects -> matching clip + result badge + metrics + curve
+ *   data-pp-pad            keyboard / button action pad that moves an agent in a toy world
+ *   data-pp-embed="URL"    click-to-load iframe facade (YouTube / Bilibili) - no network until click
+ *   data-pp-navsolid       adds .is-solid after scrolling N px (transparent nav over a hero)
  */
 (function () {
   "use strict";
@@ -320,6 +325,15 @@
       mv.setAttribute("shadow-intensity", "0.6"); mv.setAttribute("exposure", "1");
       var poster = box.getAttribute("data-poster"); if (poster) mv.setAttribute("poster", poster);
       box.appendChild(mv); box.classList.add("is-mounted");
+      var scope = box.closest("[data-model-scope]") || box.parentElement;   // optional toolbar: [data-model-ctl="rotate|reset"]
+      $all("[data-model-ctl]", scope).forEach(function (b) {
+        var k = b.getAttribute("data-model-ctl");
+        if (k === "rotate") b.setAttribute("aria-pressed", String(mv.hasAttribute("auto-rotate")));
+        b.addEventListener("click", function () {
+          if (k === "rotate") { var on = !mv.hasAttribute("auto-rotate"); if (on) mv.setAttribute("auto-rotate", ""); else mv.removeAttribute("auto-rotate"); b.setAttribute("aria-pressed", String(on)); }
+          if (k === "reset") { mv.setAttribute("camera-orbit", "0deg 75deg 105%"); if (mv.jumpCameraToGoal) mv.jumpCameraToGoal(); }
+        });
+      });
     }
     if (!hasIO) { boxes.forEach(mount); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { mount(e.target); io.unobserve(e.target); } }); }, { rootMargin: "200px 0px" });
@@ -352,9 +366,119 @@
     });
   }
 
+  /* ---------- switch: pick one pane, carry playback time over ---------- */
+  function initSwitch() {
+    $all("[data-pp-switch]").forEach(function (box) {
+      var panes = $all("[data-switch-pane]", box), btns = $all("[data-switch-to]", box);
+      var cap = box.querySelector("[data-switch-caption]"), visible = !hasIO, cur = null;
+      function vids(p) { return $all("video", p); }
+      function show(id, userTriggered) {
+        var next = panes.filter(function (p) { return p.getAttribute("data-switch-pane") === id; })[0]; if (!next) return;
+        var t = 0, was = cur && vids(cur)[0];
+        if (was) t = was.currentTime || 0;
+        panes.forEach(function (p) { var on = p === next; p.classList.toggle("is-active", on); p.hidden = !on; if (!on) vids(p).forEach(function (v) { v.pause(); }); });
+        btns.forEach(function (b) { var on = b.getAttribute("data-switch-to") === id; b.setAttribute("aria-pressed", String(on)); });
+        if (cap) cap.textContent = next.getAttribute("data-caption") || "";
+        cur = next;
+        vids(next).forEach(function (v) {
+          load(v); v.muted = true;
+          try { if (t && v.readyState > 0) v.currentTime = t; else if (t) v.addEventListener("loadedmetadata", function () { v.currentTime = t; }, { once: true }); } catch (e) {}
+          if ((visible || userTriggered) && !reduce) tryPlay(v);
+        });
+      }
+      btns.forEach(function (b) {
+        var id = b.getAttribute("data-switch-to");
+        b.addEventListener("click", function () { show(id, true); });
+        if (box.getAttribute("data-switch-on") === "hover") b.addEventListener("mouseenter", function () { show(id, true); });
+      });
+      var first = panes.filter(function (p) { return p.classList.contains("is-active"); })[0] || panes[0];
+      if (first) show(first.getAttribute("data-switch-pane"), false);
+      if (hasIO) new IntersectionObserver(function (es) {
+        es.forEach(function (e) { visible = e.isIntersecting; if (!cur) return; vids(cur).forEach(function (v) { if (visible && !reduce) { load(v); tryPlay(v); } else v.pause(); }); });
+      }, { threshold: 0.25 }).observe(box);
+    });
+  }
+
+  /* ---------- console: task x policy -> clip, result, metrics, curve ---------- */
+  function initConsole() {
+    $all("[data-pp-console]").forEach(function (box) {
+      var clips = $all("[data-clip]", box), ctl = {}, visible = !hasIO;
+      $all("[data-ctl]", box).forEach(function (c) { ctl[c.getAttribute("data-ctl")] = c; });
+      function out(k) { return box.querySelector('[data-out="' + k + '"]'); }
+      function update() {
+        var task = ctl.task && ctl.task.value, pol = ctl.policy && ctl.policy.value;
+        var hit = clips.filter(function (c) { return c.getAttribute("data-task") === task && c.getAttribute("data-policy") === pol; })[0] || clips[0];
+        clips.forEach(function (c) { var on = c === hit; c.hidden = !on; c.classList.toggle("is-active", on); if (!on) c.pause(); });
+        load(hit); hit.muted = true; if (visible && !reduce) tryPlay(hit);
+        var rate = ctl.speed ? parseFloat(ctl.speed.value) || 1 : 1; clips.forEach(function (c) { c.playbackRate = rate; });
+        var ok = hit.getAttribute("data-result") === "ok", r = out("result");
+        if (r) { r.textContent = ok ? "成功 Success" : "失败 Failure"; r.className = "pp-badge " + (ok ? "is-ok" : "is-bad"); }
+        var sr = out("sr"); if (sr) sr.textContent = hit.getAttribute("data-sr") || "–";
+        var n = out("n"); if (n) n.textContent = hit.getAttribute("data-n") || "–";
+        var cv = out("curve"); if (cv && hit.getAttribute("data-curve")) cv.setAttribute("points", hit.getAttribute("data-curve"));
+        var rv = out("rate"); if (rv) rv.textContent = rate + "×";
+        box.dispatchEvent(new CustomEvent("pp:console", { detail: { task: task, policy: pol, ok: ok } }));
+      }
+      Object.keys(ctl).forEach(function (k) { ctl[k].addEventListener("input", update); ctl[k].addEventListener("change", update); });
+      update();
+      if (hasIO) new IntersectionObserver(function (es) {
+        es.forEach(function (e) { visible = e.isIntersecting; var a = clips.filter(function (c) { return c.classList.contains("is-active"); })[0]; if (!a) return; if (visible && !reduce) tryPlay(a); else a.pause(); });
+      }, { threshold: 0.25 }).observe(box);
+    });
+  }
+
+  /* ---------- pad: toy action-conditioned world (swap for your own model) ---------- */
+  function initPad() {
+    $all("[data-pp-pad]").forEach(function (box) {
+      var world = box.querySelector(".pg-world"), agent = box.querySelector(".pg-agent"), outEl = box.querySelector("[data-pad-out]");
+      if (!world || !agent) return;
+      var cols = parseInt(box.getAttribute("data-cols") || "8", 10), rows = parseInt(box.getAttribute("data-rows") || "5", 10);
+      var x = Math.floor(cols / 2), y = Math.floor(rows / 2), step = 0;
+      var D = { up: [0, -1, 0], down: [0, 1, 1], left: [-1, 0, 2], right: [1, 0, 3] }, ARROW = { up: "↑", down: "↓", left: "←", right: "→" };
+      function place() { world.style.setProperty("--x", x); world.style.setProperty("--y", y); world.style.setProperty("--cols", cols); world.style.setProperty("--rows", rows); }
+      function act(name) {
+        if (name === "reset") { x = Math.floor(cols / 2); y = Math.floor(rows / 2); step = 0; $all(".pg-trail", world).forEach(function (t) { t.remove(); }); place(); if (outEl) outEl.textContent = "已重置 · reset"; return; }
+        var d = D[name]; if (!d) return;
+        var dot = doc.createElement("i"); dot.className = "pg-trail"; dot.style.setProperty("--x", x); dot.style.setProperty("--y", y); world.insertBefore(dot, agent);
+        var trails = $all(".pg-trail", world); if (trails.length > 18) trails[0].remove();
+        x = Math.max(0, Math.min(cols - 1, x + d[0])); y = Math.max(0, Math.min(rows - 1, y + d[1])); step++; place();
+        if (outEl) outEl.textContent = "latent action " + d[2] + " " + ARROW[name] + " · step " + step + " · (" + x + ", " + y + ")";
+        box.dispatchEvent(new CustomEvent("pp:pad", { detail: { action: name, x: x, y: y, step: step } }));
+      }
+      $all("[data-act]", box).forEach(function (b) { b.addEventListener("click", function () { act(b.getAttribute("data-act")); }); });
+      var KEY = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right", Escape: "reset" };
+      world.addEventListener("keydown", function (e) { var a = KEY[e.key]; if (a) { e.preventDefault(); act(a); } });
+      place();
+    });
+  }
+
+  /* ---------- embed facade: nothing is requested until the click ---------- */
+  function initEmbeds() {
+    $all("[data-pp-embed]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var url = b.getAttribute("data-pp-embed"); if (!/^https:\/\//.test(url)) return;
+        var f = doc.createElement("iframe"); f.src = url + (url.indexOf("?") < 0 ? "?" : "&") + "autoplay=1";
+        f.title = b.getAttribute("aria-label") || "Embedded video"; f.loading = "lazy"; f.allowFullscreen = true;
+        f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+        f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        f.className = "pp-embed-frame"; b.replaceWith(f); f.focus();
+      });
+    });
+  }
+
+  /* ---------- nav that turns solid after N px ---------- */
+  function initNavSolid() {
+    $all("[data-pp-navsolid]").forEach(function (n) {
+      var at = parseInt(n.getAttribute("data-pp-navsolid") || "32", 10) || 32;
+      function f() { n.classList.toggle("is-solid", (window.scrollY || root.scrollTop) > at); }
+      window.addEventListener("scroll", f, { passive: true }); f();
+    });
+  }
+
   function init() {
     initVideos(); initToggles(); initSpeedScopes(); initSync(); initCompare(); initTabs(); initFilter();
     initCarousel(); initCopy(); initReveal(); initSpy(); initMenus(); initModels(); initStory(); initCta();
+    initSwitch(); initConsole(); initPad(); initEmbeds(); initNavSolid();
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
   window.PP = { load: load, schedule: schedule };

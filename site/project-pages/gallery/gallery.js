@@ -20,7 +20,7 @@
   if (list) M.forEach(function (s) {
     var a = el("a", { class: "g-style", href: s.id + ".html" });
     a.innerHTML = '<img loading="lazy" src="../docs/previews/' + s.id + '-desktop.png" alt="' + esc(s.name) + ' 预览">' +
-      "<div><h2>" + esc(s.name) + "</h2><p>" + esc(s.desc) + "</p><small>" + s.components.length + " 个组件 · 1 个完整模板</small></div>";
+      "<div><h2>" + esc(s.name) + "</h2><p>" + esc(s.desc) + "</p><small>" + s.components.length + " 个组件 · 1 个完整模板" + (s.variants ? " · " + s.variants.length + " 个变体" : "") + "</small></div>";
     list.appendChild(a);
   });
   if (!styleId) return;
@@ -31,6 +31,12 @@
   document.getElementById("g-desc").textContent = S.desc;
   document.getElementById("g-open").href = BASE + S.template;
   document.getElementById("g-doc").href = BASE + "styles/" + S.id + "/STYLE.md";
+
+  // variants (alternate token sets / templates of the same style)
+  if (S.variants) {
+    var row = document.querySelector(".g-row");
+    S.variants.forEach(function (v) { row.appendChild(el("a", { class: "g-btn", href: BASE + v.file, target: "_blank", rel: "noopener" }, "变体 Variant · " + esc(v.name) + " ↗")); });
+  }
 
   // template preview with width toggle
   var pv = document.getElementById("g-tpl");

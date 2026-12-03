@@ -54,6 +54,13 @@ pill to each gallery page, regenerates the category listing from `gallery/manife
 automatically; preview images are read from `docs/previews/<id>-desktop.png`), records the source commit.
 Then run `python3 scripts/check_links.py`.
 
+The source repo also has `tools/export-site.sh`, which writes a root `index.html` that
+*redirects* to `gallery/index.html`. Do not use that export as a drop-in for this site:
+it would overwrite our generated `site/project-pages/index.html` (the category listing).
+Always use `scripts/sync_project_pages.py`. Directory links in the shell already end with `/`
+(required when this category is served under a subpath).
+
+
 ## Release checklist
 
 The site is `noindex` while unreleased (meta robots, `X-Robots-Tag` in `_headers`, `Disallow: /` in robots.txt).

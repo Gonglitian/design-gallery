@@ -1,21 +1,24 @@
 ---
 name: project-page-design
-description: Use when building, redesigning or reviewing a research project page — especially robot-learning / VLA / manipulation / humanoid papers — or when the user wants a reusable component (video wall, human-vs-policy grid, sync multi-view player, before/after slider, BibTeX copy, sticky storytelling). Routes to one of four styles (academic, demo-grid, apple, longform) with ready templates, vanilla components and shared performance/accessibility rules.
+description: Use when building, redesigning or reviewing a research project page — especially robot-learning / VLA / manipulation / humanoid papers — or when the user wants a reusable component (video wall, human-vs-policy grid, sync multi-view player, before/after slider, BibTeX copy, sticky storytelling). Routes to one of seven styles (academic, paper-minimal, demo-grid, apple, cinematic, longform, playground) with ready templates, vanilla components and shared performance/accessibility rules.
 ---
 
 # 研究项目页设计 · Project Page Design
 
-四套**零构建、无依赖**的项目页风格，每套 = 设计 token + 一组组件 + 一个可直接跑的模板。共享一个行为脚本 `shared/pp.js`（data-attribute 驱动）和 `shared/base.css`。
+七套**零构建、无依赖**的项目页风格，每套 = 设计 token + 一组组件 + 一个可直接跑的模板。共享一个行为脚本 `shared/pp.js`（data-attribute 驱动）和 `shared/base.css`。
 
 ```
 project-page-design/
 ├── SKILL.md                ← 你在这里：选风格、共享原则、内容清单
 ├── shared/  base.css · pp.js · assets/（原创占位视频 / 3D）
 └── styles/
-    ├── academic/   STYLE.md · style.css · components/*.html · template/index.html
-    ├── demo-grid/  …
-    ├── apple/      …
-    └── longform/   …
+    ├── academic/       STYLE.md · style.css · components/*.html · template/index.html
+    ├── paper-minimal/  …
+    ├── demo-grid/      …
+    ├── apple/          …
+    ├── cinematic/      …
+    ├── longform/       …（含 template/warm.html 暖色变体）
+    └── playground/     …
 ```
 
 ## 1. 选风格 Decision guide
@@ -23,16 +26,20 @@ project-page-design/
 | 目标 | 选 | 理由 |
 | --- | --- | --- |
 | 普通会议/期刊论文的默认主页 | `academic` | 社区一眼认出是论文页；作者、链接、BibTeX 齐全；半天能上线 |
-| 真机 demo 很多、系统/硬件类论文（采集设备、遥操作、模仿学习） | `demo-grid` | 人 vs 策略对照、视频墙、同步多视角、成功/失败筛选、指标表 |
-| 旗舰工作、想在社区出圈、有设计/剪辑预算 | `apple` | 一屏一个主张、滚动讲故事，第一印象上限最高；文案与视频成本也最高 |
-| 模型发布、技术报告、开源公告、博客 | `longform` | 窄栏长文、目录、宽幅图、旁注、代码块，适合把方法讲透 |
+| 方法/理论为主、demo 不多，想最快最稳 | `paper-minimal` | 750px 窄栏、三线表、方法切换舞台；几乎不会出错 |
+| 真机 demo 很多、系统/硬件类论文（采集设备、遥操作、模仿学习） | `demo-grid` | 人 vs 策略对照、视频墙、同步多视角、成功/失败筛选、定性对比矩阵 |
+| 旗舰工作、想在社区出圈、有设计/剪辑预算（浅色） | `apple` | 一屏一个主张、滚动讲故事，第一印象上限最高；文案与视频成本也最高 |
+| 产品级发布、有高质量剪辑视频（暗色大片感） | `cinematic` | 全幅封面、胶囊目录、卡片轨道；视频不够好时会暴露 |
+| 模型发布、技术报告、开源公告、博客 | `longform` | 窄栏长文、目录、宽幅图、旁注、代码块；`data-theme="warm"` 给出 π0 博客式暖色 |
+| 成果可交互：文生 3D、世界模型、选任务/策略看 rollout | `playground` | 提示词选择、3D 查看器、策略控制台、动作面板 |
 
-拿不准时：先用 `academic`，把 `demo-grid` 的 `rollout-gallery`、`sync-player` 组件挂进去。各风格组件可以混用——它们只读同名的 `--pp-*` 变量，换皮即可。
+拿不准时：先用 `academic`，把 `demo-grid` 的 `rollout-gallery`、`sync-player` 组件挂进去；某个成果可交互时再从 `playground` 借一个组件。各风格组件可以混用——它们只读同名的 `--pp-*` 变量，换皮即可。
 
 快速判断问题：
-1. 读者 10 秒内要看到什么？一个数字 → apple；一段机器人视频 → demo-grid / academic；一句结论 → longform。
-2. 有多少段 demo？< 6 → academic；6–40 → demo-grid；精选 3–5 段 + 大量叙事 → apple。
-3. 谁来维护？只会改 HTML 的同学 → academic / demo-grid。
+1. 读者 10 秒内要看到什么？一个数字 → apple；一段机器人视频 → demo-grid / academic / cinematic；一句结论 → longform / paper-minimal；一个可操作的东西 → playground。
+2. 有多少段 demo？0–3 → paper-minimal；< 6 → academic；6–40 → demo-grid；精选 3–5 段 + 大量叙事 → apple / cinematic。
+3. 谁来维护？只会改 HTML 的同学 → paper-minimal / academic / demo-grid。
+4. 想借鉴某个具体页面？看 `docs/SURVEY.md`（仓库根目录）：每个被调研页面归属哪种风格、token 是多少。
 
 ## 2. 工作流 Workflow (for an agent)
 
@@ -122,6 +129,12 @@ ffmpeg -i a.mp4 -i b.mp4 -i c.mp4 -filter_complex hstack=inputs=3 -an -c:v libx2
 | `data-pp-story` + `data-step` / `data-layer` | 粘性分步叙事 |
 | `data-pp-cta="#zone"` | 区域可见时浮出 CTA |
 | `data-pp-toggle="#video"` | 单个视频播放/暂停按钮 |
+| `data-pp-switch` + `data-switch-pane` / `data-switch-to` / `data-switch-caption` | 多选一舞台（方法 / 提示词），切换时保持播放时间；`data-switch-on="hover"` 悬停切换 |
+| `data-pp-console` + `data-ctl` / `data-clip` / `data-out` | 任务×策略下拉 → 对应 rollout + 结果徽章 + 指标 + 曲线；事件 `pp:console` |
+| `data-pp-pad` + `.pg-world` / `data-act` | 动作面板（方向键/按钮），事件 `pp:pad`；玩具世界，可换成真实模型 |
+| `data-pp-embed="https://…"` | 点击加载 iframe 的外链视频门面，点击前零请求 |
+| `data-pp-navsolid="40"` | 滚动超过 40px 后加 `.is-solid`（透明导航变实底） |
+| `data-model-ctl="rotate"` / `"reset"`（在 `data-pp-model` 附近） | 3D 查看器工具条 |
 
 ## 7. 不要做 Don'ts
 

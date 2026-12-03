@@ -28,6 +28,16 @@
 | `task-tabs.html` | 任务选项卡，每个面板一段视频 + 说明 | `data-pp-tabs` |
 | `code-cite.html` | 深色代码块 + 复制、引用块、脚注 | `data-pp-copy` |
 
+## v2 新增：暖色变体 + 3 个组件
+
+在 `<html>` 上加 `data-theme="warm"` 即得到 π0 博客式暖色：底色 #f5f4ef、衬线标题（Source Serif 4 → Georgia → 宋体）、等宽元信息、米黄信息卡（#e6e0cb）与荧光标记（#fbd45b）。完整示例：`template/warm.html`。
+
+| 文件 | 内容 |
+| --- | --- |
+| `meta-grid.html` | 等宽元信息：Published / Contact / Paper |
+| `infographic-card.html` | 米黄圆角信息卡 + 荧光标记的流程要点 |
+| `bar-results.html` | 纯 CSS 横向柱状图，Ours 行高亮 |
+
 ## Do / Don't
 
 - ✅ 每节开头一句结论；图注写成完整句子。

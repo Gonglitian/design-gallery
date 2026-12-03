@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Name — 交互试玩</title>
+<meta name="description" content="project-page-skills · playground">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="pg-body">
+<a class="pp-skip" href="#main">跳到正文 Skip to content</a>
+<header class="pg-head"><div class="pg-wrap">
+  <span class="pg-status">live demo · placeholder</span>
+  <h1 class="pg-h1">Project Name：<span>可以玩的</span>项目页</h1>
+  <p class="pg-dek">不是看视频，而是亲手切换提示词、拖动 3D 视角、选择任务与策略，再看结果。适合 3D 生成、世界模型、策略对比这类“可探索”的工作。</p>
+  <div class="pg-links"><a class="pg-btn is-primary" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4z M9 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Paper</a><a class="pg-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code</a><a class="pg-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.5" rx="5.5" ry="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Data</a><a class="pg-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8z" fill="currentColor"/></svg>Video</a></div>
+</div></header>
+<main id="main"><section class="pg-sec"><div class="pg-wrap">
+  <h2>选一个提示词 · Pick a prompt</h2><p class="pg-lead">每个条目对应一段预渲染结果。点击切换，当前时间点保持不变，便于对比。</p>
+  <div class="pg-app" data-pp-switch>
+    <aside class="pg-panel"><header><span>Prompts</span><span>4</span></header>
+      <div class="pg-list" role="group" aria-label="提示词 Prompts">
+        <button type="button" data-switch-to="a" aria-pressed="true">a small robot arm folding a towel<small>fold · 4 s</small></button>
+        <button type="button" data-switch-to="b" aria-pressed="false">a mug on a cluttered desk<small>scene · 4 s</small></button>
+        <button type="button" data-switch-to="c" aria-pressed="false">a humanoid waving, studio light<small>character · 4 s</small></button>
+        <button type="button" data-switch-to="d" aria-pressed="false">a tiny city at night, drone view<small>world · 4 s</small></button>
+      </div></aside>
+    <div class="pg-stage"><div class="pp-stage">
+        <div data-switch-pane="a" class="is-active" data-caption="a small robot arm folding a towel"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-1.jpg" aria-label="占位视频 1 · placeholder clip 1"><source data-src="../../../shared/assets/clip-1.webm" type="video/webm"><source data-src="../../../shared/assets/clip-1.mp4" type="video/mp4"></video></div>
+        <div data-switch-pane="b" data-caption="a mug on a cluttered desk"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-2.jpg" aria-label="占位视频 2 · placeholder clip 2"><source data-src="../../../shared/assets/clip-2.webm" type="video/webm"><source data-src="../../../shared/assets/clip-2.mp4" type="video/mp4"></video></div>
+        <div data-switch-pane="c" data-caption="a humanoid waving, studio light"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-3.jpg" aria-label="占位视频 3 · placeholder clip 3"><source data-src="../../../shared/assets/clip-3.webm" type="video/webm"><source data-src="../../../shared/assets/clip-3.mp4" type="video/mp4"></video></div>
+        <div data-switch-pane="d" data-caption="a tiny city at night, drone view"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-4.jpg" aria-label="占位视频 4 · placeholder clip 4"><source data-src="../../../shared/assets/clip-4.webm" type="video/webm"><source data-src="../../../shared/assets/clip-4.mp4" type="video/mp4"></video></div></div>
+      <div class="pg-stage-bar"><code id="pg-cap" data-switch-caption aria-live="polite"></code><button class="pg-copy" type="button" data-pp-copy="#pg-cap">复制 Copy</button></div></div>
+  </div>
+</div></section><section class="pg-sec"><div class="pg-wrap">
+  <h2>拖动看 3D · Orbit the result</h2><p class="pg-lead">GLB 建议 &lt; 5&nbsp;MB；首次进入视口时才加载查看器脚本。</p>
+  <div class="pg-stage pg-viewer" data-model-scope>
+    <div class="pg-tools"><button class="pg-tool" type="button" data-model-ctl="rotate" aria-pressed="true">自动旋转 Rotate</button><button class="pg-tool" type="button" data-model-ctl="reset">重置 Reset</button></div>
+    <div class="pp-model" data-pp-model data-src="../../../shared/assets/cube.glb" data-alt="占位立方体 Placeholder cube"><span class="pp-model-hint">拖动旋转 · 滚轮缩放 · 双指缩放</span></div>
+    <div class="pg-stage-bar"><span>cube.glb · 1.5 KB</span><span>orbit · zoom · pan</span></div>
+  </div>
+</div></section><section class="pg-sec"><div class="pg-wrap">
+  <h2>选任务和策略 · Run a rollout</h2><p class="pg-lead">换成你自己的 rollout：每个 &lt;video&gt; 用 data-task / data-policy / data-result / data-sr / data-n / data-curve 描述自己。</p>
+  <div class="pg-app" data-pp-console>
+    <aside class="pg-panel"><header><span>Controls</span><span class="pg-mono" data-out="rate">1×</span></header>
+      <div class="pg-ctl">
+        <div class="pg-field"><label for="pg-task">任务 Task</label><select id="pg-task" data-ctl="task"><option value="pick">抓取 Pick</option><option value="fold">折叠 Fold</option></select></div>
+        <div class="pg-field"><label for="pg-pol">策略 Policy</label><select id="pg-pol" data-ctl="policy"><option value="ours">Ours</option><option value="base">Baseline</option></select></div>
+        <div class="pg-field"><span class="pg-lbl" id="pg-sp">倍速 Speed</span><select id="pg-speed" data-ctl="speed" aria-labelledby="pg-sp"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+      </div>
+      <div class="pg-metrics"><div class="pg-metric"><small>Result</small><b><span data-out="result" class="pp-badge">–</span></b></div><div class="pg-metric"><small>Success</small><b data-out="sr">–</b></div><div class="pg-metric"><small>Trials</small><b data-out="n">–</b></div></div>
+      <div class="pg-curve"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-label="学习曲线 Learning curve"><path class="pg-axis" d="M0 39.5H100"/><polyline data-out="curve" points="0,35 100,5"/></svg><small>success vs. steps</small></div>
+    </aside>
+    <div class="pg-stage"><div class="pg-clipbox">
+      <video data-clip data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-1.jpg" data-task="pick" data-policy="ours" data-result="ok" data-sr="92%" data-n="50" data-curve="0,36 20,28 40,18 60,12 80,8 100,5" aria-label="抓取 · Ours"><source data-src="../../../shared/assets/clip-1.webm" type="video/webm"><source data-src="../../../shared/assets/clip-1.mp4" type="video/mp4"></video>
+      <video data-clip data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-3.jpg" data-task="pick" data-policy="base" data-result="bad" data-sr="58%" data-n="50" data-curve="0,36 20,32 40,28 60,24 80,22 100,19" aria-label="抓取 · Baseline"><source data-src="../../../shared/assets/clip-3.webm" type="video/webm"><source data-src="../../../shared/assets/clip-3.mp4" type="video/mp4"></video>
+      <video data-clip data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-2.jpg" data-task="fold" data-policy="ours" data-result="ok" data-sr="84%" data-n="40" data-curve="0,37 20,30 40,22 60,16 80,12 100,9" aria-label="折叠 · Ours"><source data-src="../../../shared/assets/clip-2.webm" type="video/webm"><source data-src="../../../shared/assets/clip-2.mp4" type="video/mp4"></video>
+      <video data-clip data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-4.jpg" data-task="fold" data-policy="base" data-result="bad" data-sr="41%" data-n="40" data-curve="0,38 20,36 40,33 60,30 80,29 100,26" aria-label="折叠 · Baseline"><source data-src="../../../shared/assets/clip-4.webm" type="video/webm"><source data-src="../../../shared/assets/clip-4.mp4" type="video/mp4"></video>
+    </div><div class="pg-stage-bar"><span>rollout viewer</span><span>placeholder clips</span></div></div>
+  </div>
+</div></section><section class="pg-sec"><div class="pg-wrap">
+  <h2>自己玩 · Play it yourself</h2><p class="pg-lead">点击画布后用方向键 / WASD 控制，Esc 重置。这里是纯前端玩具世界，用来演示“动作 → 下一帧”的交互壳；接入真实模型时监听 <code class="pg-mono">pp:pad</code> 事件即可。</p>
+  <div class="pg-panel"><header><span>Action-conditioned world</span><span class="pg-mono">8 × 5</span></header>
+    <div class="pg-body-in pg-pad" data-pp-pad>
+      <div><div class="pg-world" tabindex="0" role="application" aria-label="玩具世界：方向键移动 Toy world: arrow keys move"><i class="pg-agent"></i></div><p class="pg-readout" data-pad-out aria-live="polite">点击画布，用方向键开始 · click, then use arrow keys</p></div>
+      <div class="pg-dpad" role="group" aria-label="动作 Actions"><button type="button" data-act="up" aria-label="上 Up">↑</button><button type="button" data-act="left" aria-label="左 Left">←</button><button type="button" data-act="reset">RESET</button><button type="button" data-act="right" aria-label="右 Right">→</button><button type="button" data-act="down" aria-label="下 Down">↓</button></div>
+    </div></div>
+</div></section></main><footer class="pg-foot"><div class="pg-wrap">所有可交互内容均为占位。Replace placeholder clips and models with your own. · 基于 project-page-skills（MIT）</div></footer>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

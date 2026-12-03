@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Name — 暗色电影</title>
+<meta name="description" content="project-page-skills · cinematic">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="cn-body">
+<nav class="cn-nav" data-pp-navsolid="40" aria-label="页面导航 Page">
+  <a class="cn-brand" href="#top">Project</a>
+  <div class="cn-links"><a href="#overview">概览</a><a href="#models">模型</a><a href="#approach">方法</a><a href="#results">结果</a></div>
+  <a class="cn-pill is-hide-sm" href="#">Paper</a><a class="cn-pill is-solid" href="#">Join waitlist</a>
+  <button class="cn-burger" type="button" data-pp-menu aria-controls="cn-menu" aria-expanded="false" aria-label="菜单 Menu"></button>
+  <div class="cn-menu" id="cn-menu" hidden><a href="#overview">概览</a><a href="#models">模型</a><a href="#approach">方法</a><a href="#results">结果</a><a href="#">Paper</a></div>
+</nav>
+<header class="cn-hero" id="top">
+  <div class="cn-hero-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-4.jpg" aria-label="占位视频 4 · placeholder clip 4" id="cn-hero-vid"><source data-src="../../../shared/assets/clip-4.webm" type="video/webm"><source data-src="../../../shared/assets/clip-4.mp4" type="video/mp4"></video></div>
+  <div class="cn-hero-in">
+    <p class="cn-kicker">2026.12.03 · Research</p>
+    <h1 class="cn-title">一句话主张，写在视频之上</h1>
+    <p class="cn-sub">一段不超过两行的副标题：说明这个模型让机器人能做什么，以及为什么重要。A generalist model for dexterous, long-horizon work.</p>
+    <div class="cn-actions"><a class="cn-pill is-solid" href="#overview">了解更多 Learn more</a><a class="cn-pill" href="#">阅读论文 Paper</a></div>
+  </div>
+  <button class="cn-hero-toggle" type="button" data-pp-toggle="#cn-hero-vid" aria-pressed="true" aria-label="暂停背景视频 Pause background video"></button>
+</header>
+<main id="main"><div class="cn-jump"><nav data-pp-spy aria-label="本页章节 On this page">
+  <a href="#overview">概览</a><a href="#models">模型</a><a href="#approach">方法</a><a href="#results">结果</a><a href="#partners">合作</a>
+</nav></div><section class="cn-sec" id="overview"><div class="cn-wrap">
+  <p class="cn-lede" data-pp-reveal>我们的模型让机器人<span class="cn-dim">可以理解、规划并完成</span>它从未见过的任务。<span class="cn-dim">从叠衣服到装配零件，用同一套权重，在真实世界里连续工作数小时。</span></p>
+</div></section><section class="cn-sec cn-rail" id="models">
+  <div class="cn-wrap"><div class="cn-rail-head"><div><p class="cn-eyebrow">Models</p><h2 class="cn-h2" style="margin:0">一族模型，同一个大脑</h2></div></div></div>
+  <div data-pp-carousel>
+    <div class="pp-track" tabindex="0" aria-label="模型卡片 Model cards">
+      <article class="cn-card"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-1.jpg" aria-label="占位视频 1 · placeholder clip 1"><source data-src="../../../shared/assets/clip-1.webm" type="video/webm"><source data-src="../../../shared/assets/clip-1.mp4" type="video/mp4"></video></div><span class="cn-tag">VLA · 2026</span><h3>Model One</h3><p>面向灵巧操作的主模型，约 3B 参数。</p></article>
+      <article class="cn-card"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-2.jpg" aria-label="占位视频 2 · placeholder clip 2"><source data-src="../../../shared/assets/clip-2.webm" type="video/webm"><source data-src="../../../shared/assets/clip-2.mp4" type="video/mp4"></video></div><span class="cn-tag">Embodied reasoning</span><h3>Model Reasoner</h3><p>负责空间理解、任务拆解与进度判断。</p></article>
+      <article class="cn-card"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-3.jpg" aria-label="占位视频 3 · placeholder clip 3"><source data-src="../../../shared/assets/clip-3.webm" type="video/webm"><source data-src="../../../shared/assets/clip-3.mp4" type="video/mp4"></video></div><span class="cn-tag">On-device</span><h3>Model Edge</h3><p>可在机载 GPU 上以 20&nbsp;Hz 运行的小模型。</p></article>
+      <article class="cn-card"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-4.jpg" aria-label="占位视频 4 · placeholder clip 4"><source data-src="../../../shared/assets/clip-4.webm" type="video/webm"><source data-src="../../../shared/assets/clip-4.mp4" type="video/mp4"></video></div><span class="cn-tag">Sim</span><h3>Model Sim</h3><p>用于数据合成与回归测试的仿真策略。</p></article>
+    </div>
+    <div class="pp-car-ctrl"><div class="pp-dots" aria-hidden="true"></div><div class="pp-arrows"><button class="pp-arrow" type="button" data-pp-prev aria-label="上一张 Previous">‹</button><button class="pp-arrow" type="button" data-pp-next aria-label="下一张 Next">›</button></div></div>
+  </div>
+</section><section class="cn-sec" id="approach"><div class="cn-wrap">
+  <div class="cn-split">
+    <div class="pp-media" style="aspect-ratio:4/3"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-2.jpg" aria-label="占位视频 2 · placeholder clip 2"><source data-src="../../../shared/assets/clip-2.webm" type="video/webm"><source data-src="../../../shared/assets/clip-2.mp4" type="video/mp4"></video></div>
+    <div><p class="cn-eyebrow">Approach</p><h2 class="cn-h2">System 1 与 System 2，一起工作</h2>
+      <p class="cn-p">一个快速的反应式策略负责连续控制，一个较慢的推理模块负责理解与规划，两者通过潜变量通信。<b>两套系统端到端联合训练。</b></p>
+      <ul class="cn-feats"><li><b>全身协调</b>手腕、躯干与头部共同参与，不再只动手臂。</li><li><b>可泛化</b>在新物体、新环境上无需额外微调。</li><li><b>可部署</b>全部在机载算力上运行，无需云端。</li></ul></div>
+  </div>
+  <div class="cn-split is-flip" style="margin-top:clamp(48px,8vw,110px)">
+    <div class="pp-media" style="aspect-ratio:4/3"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-3.jpg" aria-label="占位视频 3 · placeholder clip 3"><source data-src="../../../shared/assets/clip-3.webm" type="video/webm"><source data-src="../../../shared/assets/clip-3.mp4" type="video/mp4"></video></div>
+    <div><p class="cn-eyebrow">Data</p><h2 class="cn-h2">从遥操作到自主，数据飞轮</h2>
+      <p class="cn-p">写清数据规模、采集方式与质量控制。保持每个小节 80–120 字，细节放到论文里。</p></div>
+  </div>
+</div></section><section class="cn-sec" id="results"><div class="cn-wrap">
+  <p class="cn-eyebrow">Results</p><h2 class="cn-h2">更多数据，更好的泛化</h2>
+  <figure class="cn-chart">
+    <svg viewBox="0 0 720 320" role="img" aria-labelledby="cn-c-t cn-c-d"><title id="cn-c-t">缩放曲线 Scaling curves</title><desc id="cn-c-d">三条随数据量上升的占位曲线，Ours 最高。</desc>
+      <g stroke="rgba(246,246,239,.14)" stroke-width="1"><path d="M60 40H700M60 120H700M60 200H700M60 280H700"/></g>
+      <g fill="rgba(246,246,239,.5)" font-size="12" font-family="ui-monospace,monospace"><text x="10" y="284">0%</text><text x="10" y="204">25%</text><text x="10" y="124">50%</text><text x="10" y="44">75%</text><text x="60" y="306">10h</text><text x="340" y="306">100h</text><text x="640" y="306">1000h</text></g>
+      <path d="M60 270C200 255 340 220 700 150" fill="none" stroke="#7a7a74" stroke-width="3" stroke-linecap="round"/>
+      <path d="M60 262C200 230 340 170 700 96" fill="none" stroke="#c9c9c0" stroke-width="3" stroke-linecap="round"/>
+      <path d="M60 250C200 190 340 110 700 52" fill="none" stroke="#7ee0b0" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="700" cy="52" r="6" fill="#7ee0b0"/></svg>
+    <div class="cn-legend"><span><i style="background:#7ee0b0"></i>Ours</span><span><i style="background:#c9c9c0"></i>Baseline A</span><span><i style="background:#7a7a74"></i>Baseline B</span></div>
+    <figcaption><b>Figure.</b> 成功率随训练数据量的变化（占位数据）。写清横纵轴、单位和试验次数。</figcaption>
+  </figure>
+</div></section><section class="cn-sec" id="partners"><div class="cn-wrap">
+  <p class="cn-eyebrow">Partners</p><h2 class="cn-h2">与领先的团队一起测试</h2>
+  <div class="cn-partners"><div>LOGO · PARTNER A</div><div>LOGO · PARTNER B</div><div>LOGO · PARTNER C</div></div>
+  <div class="cn-cta" style="margin-top:clamp(40px,6vw,80px)">
+    <div><h2>加入等候名单</h2><p>我们正在寻找首批合作伙伴。留下邮箱，我们会尽快联系你。</p></div>
+    <form action="#" onsubmit="return false"><label class="pp-sr" for="cn-mail">邮箱 Email</label><input id="cn-mail" type="email" placeholder="you@lab.edu" autocomplete="email"><button type="submit">提交 Submit</button></form>
+  </div>
+</div></section></main><footer class="cn-foot"><div class="cn-wrap"><span>© 2026 Your Lab</span><nav aria-label="页脚 Footer"><a href="#">Paper</a><a href="#">Code</a><a href="#">Contact</a></nav><span>基于 project-page-skills（MIT）</span></div></footer>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

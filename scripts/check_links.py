@@ -58,7 +58,7 @@ if mf.exists():
     base = SITE / "project-pages" / "skills" / "project-page-design"
     extra = []
     for s in data:
-        rels = [s["template"], f"styles/{s['id']}/STYLE.md"] + [c["file"] for c in s["components"]]
+        rels = [s["template"], f"styles/{s['id']}/STYLE.md"] + [c["file"] for c in s["components"]] + [v["file"] for v in (s.get("variants") or [])]
         for rel in rels:
             count += 1
             if not (base / rel).exists(): bad.append(("manifest.js", rel))
