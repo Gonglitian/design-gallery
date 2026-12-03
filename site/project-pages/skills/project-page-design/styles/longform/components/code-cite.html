@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代码块 + 引用 + 脚注 Code, citation, footnotes · longform</title>
+<meta name="description" content="project-page-skills · longform">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="lf-body">
+<article class="lf-article lf-prose">
+  <div class="lf-code"><div class="lf-code-head"><span>python</span><button class="pp-copy" type="button" data-pp-copy="#lf-code1">复制 Copy</button></div>
+<pre id="lf-code1"><code>from your_package import Policy
+
+policy = Policy.from_pretrained("your-org/your-model")
+action = policy(observation, instruction="fold the towel")</code></pre></div>
+  <p>正文引用脚注<sup><a href="#lf-fn1" id="lf-fr1">1</a></sup>。</p>
+  <section class="lf-cite"><h2>引用 Citation</h2><p>如果这篇文章对你有帮助，请引用：</p>
+    <div class="pp-code"><button class="pp-copy" type="button" data-pp-copy="#bib-lf" style="float:right;margin:6px">复制 Copy</button><pre id="bib-lf"><code>@inproceedings{yourkey2026,
+  title     = {Project Name: A Short, Memorable Subtitle},
+  author    = {One, Author and Two, Author and Three, Author},
+  booktitle = {Conference on Robot Learning (CoRL)},
+  year      = {2026}
+}</code></pre></div></section>
+  <section class="lf-footnotes" aria-label="脚注"><ol><li id="lf-fn1">脚注内容。<a href="#lf-fr1" aria-label="返回正文">↩</a></li></ol></section>
+</article>
+<footer class="lf-footer"><span>© 2026 Your Lab</span><span>基于 project-page-skills（MIT）</span></footer>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

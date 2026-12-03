@@ -1,0 +1,16 @@
+{
+  "title": "Design Gallery",
+  "owner": "Litian Gong",
+  "home_url": "https://litiangong.com/",
+  "tagline": "A small, growing collection of design references and reusable components I use when building things: project pages, apps and more. Each category is a self-contained set of styles you can open, copy and adapt.",
+  "noindex": true,
+  "categories": [
+    {
+      "id": "project-pages",
+      "title": "Project Pages",
+      "blurb": "Styles and components for robot-learning and academic project pages: teaser videos, multi-view sync players, rollout walls, before/after sliders, BibTeX blocks and full templates.",
+      "adapter": "project-pages",
+      "status": "live"
+    }
+  ]
+}

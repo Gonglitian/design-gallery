@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多视角同步播放器 Multi-view sync player · demo-grid</title>
+<meta name="description" content="project-page-skills · demo-grid">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="dg-body">
+<main class="dg-main"><section class="dg-section">
+  <h2>多视角同步 Synchronized views</h2>
+  <div class="dg-sync" data-pp-sync>
+    <div class="pp-sync-grid">
+      <figure><div class="pp-media"><video data-pp-lazy muted playsinline preload="none" poster="../../../shared/assets/clip-1.jpg" aria-label="第三人称视角"><source data-src="../../../shared/assets/clip-1.webm" type="video/webm"><source data-src="../../../shared/assets/clip-1.mp4" type="video/mp4"></video></div><figcaption>第三人称 · Third-person</figcaption></figure>
+      <figure><div class="pp-media"><video data-pp-lazy muted playsinline preload="none" poster="../../../shared/assets/clip-3.jpg" aria-label="腕部相机"><source data-src="../../../shared/assets/clip-3.webm" type="video/webm"><source data-src="../../../shared/assets/clip-3.mp4" type="video/mp4"></video></div><figcaption>腕部相机 · Wrist cam</figcaption></figure>
+      <figure><div class="pp-media"><video data-pp-lazy muted playsinline preload="none" poster="../../../shared/assets/clip-4.jpg" aria-label="仿真回放"><source data-src="../../../shared/assets/clip-4.webm" type="video/webm"><source data-src="../../../shared/assets/clip-4.mp4" type="video/mp4"></video></div><figcaption>仿真 · Sim replay</figcaption></figure>
+    </div>
+    <div class="pp-sync-bar">
+      <button class="pp-icon-btn" type="button" data-pp-play aria-label="播放 Play" aria-pressed="false"></button>
+      <input type="range" min="0" max="1000" value="0" data-pp-scrub aria-label="进度 Seek">
+      <span class="pp-time" data-pp-time>0:00 / 0:00</span>
+      <div class="pp-seg" role="group" aria-label="倍速 Playback speed">
+        <button type="button" data-pp-speed="1" aria-pressed="true">1×</button><button type="button" data-pp-speed="2" aria-pressed="false">2×</button><button type="button" data-pp-speed="4" aria-pressed="false">4×</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

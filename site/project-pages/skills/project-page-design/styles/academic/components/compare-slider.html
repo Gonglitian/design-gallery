@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前后对比滑条 Before / after · academic</title>
+<meta name="description" content="project-page-skills · academic">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="ac-body">
+<section class="ac-section">
+  <div class="ac-wrap">
+    <h2 class="ac-h2">对比 Baseline vs. Ours</h2>
+    <p class="ac-lead">拖动中线比较两种方法 · Drag the divider.</p>
+    <div class="pp-compare" data-pp-compare>
+      <div class="pp-cmp-a"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-2.jpg" aria-label="基线方法 Baseline"><source data-src="../../../shared/assets/clip-2.webm" type="video/webm"><source data-src="../../../shared/assets/clip-2.mp4" type="video/mp4"></video></div>
+      <div class="pp-cmp-b"><video data-pp-lazy muted playsinline loop preload="none" poster="../../../shared/assets/clip-4.jpg" aria-label="本文方法 Ours"><source data-src="../../../shared/assets/clip-4.webm" type="video/webm"><source data-src="../../../shared/assets/clip-4.mp4" type="video/mp4"></video></div>
+      <input type="range" min="0" max="100" value="50" aria-label="对比分界位置 Divider position">
+      <span class="pp-cmp-line" aria-hidden="true"></span>
+      <span class="pp-badge pp-cmp-label is-a">Baseline</span><span class="pp-badge pp-cmp-label is-b">Ours</span>
+    </div>
+  </div>
+</section>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

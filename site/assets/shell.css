@@ -1,0 +1,85 @@
+/* Design Gallery shell. Tokens mirror litiangong.com (Tufte paper colours, Newsreader). */
+@font-face{font-family:'Newsreader-fallback';src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Liberation Serif'),local('LiberationSerif');font-weight:400;font-style:normal;size-adjust:102.03%;ascent-override:113.99%;descent-override:26.02%;line-gap-override:0%}
+@font-face{font-family:'Newsreader-fallback';src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT'),local('Liberation Serif Bold'),local('LiberationSerif-Bold');font-weight:600 700;font-style:normal;size-adjust:101.06%;ascent-override:115.08%;descent-override:26.27%;line-gap-override:0%}
+@font-face{font-family:'Newsreader';src:url('fonts/newsreader-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('fonts/newsreader-600.woff2') format('woff2');font-weight:600 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('fonts/newsreader-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:optional}
+
+:root{
+  --serif:'Newsreader','Newsreader-fallback','Songti SC',STSong,'Noto Serif CJK SC','Noto Serif SC',Georgia,serif;
+  --sans:'Inter','SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --bg:#fffff8;--bg-soft:#f7f7f0;--text:#111;--text-strong:#111;--text-muted:#666;--border:#ddd;--link:#3b6f9f;
+  --btn-bg:#f0f0e8;--btn-hover:#e0e0d5;--highlight-bg:#f0f0e8;--shadow:rgba(0,0,0,.05);
+  color-scheme:light;
+}
+html.dark{
+  --bg:#141414;--bg-soft:#1c1c1a;--text:#ebe8e1;--text-strong:#f3f0e8;--text-muted:#8f8b83;--border:#2a2926;--link:#8db1f0;
+  --btn-bg:#2a2a2a;--btn-hover:#3a3a3a;--highlight-bg:#252525;--shadow:rgba(255,255,255,.03);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:10.5pt;background:var(--bg);color:var(--text);transition:background-color .3s,color .3s;-webkit-text-size-adjust:100%}
+body{font-family:var(--serif);background:var(--bg)}
+a{color:var(--link);text-decoration:none;transition:opacity .15s}
+a:hover{opacity:.7}
+img{max-width:100%;display:block}
+
+.page{max-width:1023px;margin:0 auto;padding:0 28px 3rem}
+.dg-header{padding:3rem 0 1.25rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.dg-header h1{font-size:1.9rem;line-height:1.2;color:var(--text-strong);font-weight:700}
+.dg-header h1 a{color:inherit}
+.dg-header h1 a:hover{opacity:1;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.dg-header .crumb{color:var(--text-muted);font-weight:400}
+.dg-links{margin-top:6px;font-family:var(--sans);font-size:.9rem;color:var(--text-muted)}
+.dg-links .sep{margin:0 2px}
+.btn{display:inline-block;font-family:var(--sans);font-size:.85rem;padding:2px 8px;border-radius:3px;background:var(--btn-bg);color:var(--text);transition:background .15s}
+.btn:hover{background:var(--btn-hover);opacity:1}
+.theme-toggle{background:none;border:0;padding:0 2px;cursor:pointer;font-family:var(--serif);font-size:inherit;color:var(--link)}
+.theme-toggle:hover{opacity:.7}
+
+.intro{font-size:1.3rem;line-height:2rem;max-width:46rem}
+.intro p+p{margin-top:1rem}
+h2{font-size:1.5rem;margin:2.25rem 0 1rem;line-height:1.2;color:var(--text)}
+.lede{color:var(--text-muted);font-size:1.1rem;line-height:1.6rem;max-width:46rem}
+
+/* category rows (landing) */
+.cat{display:flex;gap:20px;padding:16px 0;border-bottom:1px solid var(--border);color:inherit}
+.cat:last-child{border-bottom:0}
+a.cat:hover{opacity:1}
+.media{width:240px;flex:none;aspect-ratio:16/10;overflow:hidden;border-radius:5px;background:var(--bg-soft);border:1px solid var(--border)}
+.media img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:0;transition:transform .35s ease}
+.media:hover img,a.cat:hover .media img,a.card:hover .media img{transform:scale(1.04)}
+.cat .text{flex:1;min-width:0}
+.cat h3,.card h3{font-size:1.25rem;line-height:1.4;font-weight:600;color:var(--text-strong)}
+a.cat:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.desc{margin-top:3px;color:var(--text);font-size:1.05rem;line-height:1.55}
+.meta{margin-top:6px;font-family:var(--sans);font-size:.85rem;color:var(--text-muted)}
+.cat.soon{opacity:.6}
+.badge{font-family:var(--sans);font-size:.7rem;padding:1px 6px;border-radius:3px;background:var(--btn-bg);color:var(--text-muted);vertical-align:middle;margin-left:6px;font-weight:400}
+
+/* style cards (category page) */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+.card{display:flex;flex-direction:column;gap:10px;color:inherit}
+.card .media{width:100%}
+a.card:hover{opacity:1}
+a.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.card .zh{font-family:var(--serif);color:var(--text-muted);font-size:1rem;font-weight:400;margin-left:6px}
+.card .links{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}
+.card-body{display:flex;flex-direction:column}
+.empty{color:var(--text-muted);font-style:italic}
+.back{font-family:var(--sans);font-size:.9rem;margin-bottom:1rem;display:inline-block}
+
+footer.dg-foot{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-family:var(--sans);font-size:.8rem;color:var(--text-muted)}
+footer.dg-foot a{color:inherit;text-decoration:underline;text-decoration-thickness:1px}
+
+@media (max-width:760px){
+  html{font-size:11pt}
+  .page{padding:0 1rem 2rem}
+  .dg-header{padding:2rem 0 1rem;text-align:center}
+  .dg-header h1{font-size:1.6rem}
+  .intro{font-size:1.15rem;line-height:1.8rem}
+  .cat{flex-direction:column}
+  .media{width:100%}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.media img{transition:none}.media:hover img,a.cat:hover .media img,a.card:hover .media img{transform:none}}

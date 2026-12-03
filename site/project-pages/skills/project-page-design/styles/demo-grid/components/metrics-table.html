@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>指标表 Metrics table · demo-grid</title>
+<meta name="description" content="project-page-skills · demo-grid">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="dg-body">
+<main class="dg-main"><section class="dg-section">
+  <h2>定量结果 Quantitative results</h2>
+  <div class="pp-table-wrap">
+    <table class="pp-table">
+      <caption class="pp-sr">各方法在四个任务上的成功率</caption>
+      <thead><tr><th scope="col">方法 Method</th><th scope="col">Pick</th><th scope="col">Fold</th><th scope="col">Pour</th><th scope="col">Avg.</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Baseline A</th><td>45%</td><td>20%</td><td>35%</td><td>33%</td></tr>
+        <tr><th scope="row">Baseline B</th><td>60%</td><td>40%</td><td>50%</td><td>50%</td></tr>
+        <tr class="is-ours"><th scope="row">Ours</th><td class="is-best">90%</td><td class="is-best">75%</td><td class="is-best">80%</td><td class="is-best">82%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="pp-cap">每格 20 次真机试验 · 20 real-world trials per cell（占位数据）</p>
+</section>
+</main>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>

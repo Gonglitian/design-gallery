@@ -1,0 +1,68 @@
+/*! demo-grid (UMI / Diffusion-Policy family) · MIT · original clean-room code */
+:root {
+  --pp-font: "Source Sans 3", "Source Sans Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+             "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --pp-bg: #ffffff; --pp-bg2: #f5f6f6; --pp-ink: #262626; --pp-ink2: #6b6b6b; --pp-hair: #e4e4e4;
+  --pp-accent: #1f9e80; --pp-radius: 6px; --pp-radius-sm: 6px; --pp-gap: 12px;
+  --dg-title: #2f5d8a;   /* set to your institution / project colour */
+}
+.dg-body { font-size: 17px; line-height: 1.65; }
+.dg-main { max-width: 980px; margin: 0 auto; padding: 48px 20px 64px; }
+.dg-main a { color: var(--pp-accent); text-decoration: none; border-bottom: 1px dashed currentColor; }
+.dg-main a:hover { border-bottom-style: solid; }
+
+/* header */
+.dg-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px clamp(16px, 5vw, 48px); margin-bottom: 28px; }
+.dg-logo { width: 140px; height: 40px; display: grid; place-items: center; border: 1px dashed #c9c9c9; border-radius: 6px; color: var(--pp-ink2); font: 600 11px/1 var(--pp-font); letter-spacing: .12em; }
+.dg-title { margin: 0; text-align: center; color: var(--dg-title); font-weight: 400; font-size: clamp(32px, 5.4vw, 52px); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+.dg-sub { margin: 8px 0 18px; text-align: center; color: var(--pp-ink2); font-weight: 300; font-size: clamp(18px, 2.6vw, 28px); line-height: 1.3; text-wrap: balance; }
+.dg-authors { margin: 0 0 30px; text-align: center; font-size: 16px; color: var(--pp-ink2); }
+.dg-authors b { color: var(--pp-ink); font-weight: 600; }
+
+/* human vs policy */
+.dg-hvp { display: grid; grid-template-columns: 1fr 2fr; gap: var(--pp-gap); }
+.dg-hvp h3 { margin: 0 0 8px; text-align: center; font-size: 14px; font-weight: 600; }
+.dg-hvp-col { display: grid; gap: var(--pp-gap); align-content: start; }
+.dg-hvp-robot { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pp-gap); }
+@media (max-width: 640px) { .dg-hvp { grid-template-columns: 1fr; } }
+
+/* sections */
+.dg-section { padding: 32px 0; border-top: 1px solid var(--pp-hair); }
+.dg-section > h2 { margin: 0 0 14px; font-size: 21px; font-weight: 600; color: var(--pp-ink2); letter-spacing: .01em; }
+.dg-intro { margin: 0 0 18px; }
+
+/* task block */
+.dg-task + .dg-task { margin-top: 32px; }
+.dg-task h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; }
+.dg-task dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 14px; }
+.dg-task dt { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.dg-task dd { margin: 0; }
+.dg-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pp-gap); }
+.dg-two figure, .dg-wall figure, .dg-hvp figure { margin: 0; }
+.dg-two figcaption, .dg-wall figcaption { margin-top: 6px; text-align: center; font-size: 14px; color: var(--pp-ink2); }
+.dg-two figcaption b { color: var(--pp-ink); }
+
+/* toolbar + wall */
+.dg-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.dg-count { font-size: 14px; color: var(--pp-ink2); }
+.dg-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.dg-wall [hidden] { display: none; }
+
+/* sync */
+.dg-sync figcaption { margin-top: 6px; text-align: center; font-size: 13px; color: var(--pp-ink2); }
+.dg-sync figure { margin: 0; }
+
+/* resources */
+.dg-res-row { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.dg-main a.dg-res { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 92px; text-align: center; font-size: 14px; line-height: 1.3; border: 0; }
+.dg-res .dg-ico { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 12px; background: var(--pp-bg2); color: var(--pp-ink); transition: transform .2s; }
+.dg-res:hover .dg-ico { transform: translateY(-2px); }
+.dg-res .dg-ico svg { width: 26px; height: 26px; }
+.dg-embed { flex: 1 1 280px; max-width: 440px; aspect-ratio: 16 / 9; display: grid; place-items: center; border-radius: var(--pp-radius); background: var(--pp-bg2); border: 1px dashed #c9c9c9; color: var(--pp-ink2); font-size: 14px; text-align: center; padding: 12px; }
+
+/* bibtex + footer */
+.dg-bib-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.dg-bib-head h2 { margin: 0; }
+.dg-footer { max-width: 980px; margin: 0 auto; padding: 24px 20px 40px; border-top: 1px solid var(--pp-hair); color: var(--pp-ink2); font-size: 14px; text-align: center; }
+
+.dg-section .pp-plot { max-width: 760px; }

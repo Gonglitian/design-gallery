@@ -1,0 +1,44 @@
+/* gallery shell · MIT */
+:root { --g-bg: #fbfbfd; --g-card: #fff; --g-ink: #1d1d1f; --g-ink2: #6e6e73; --g-hair: #e3e3e8; --g-accent: #0071e3;
+  --g-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --g-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--g-bg); color: var(--g-ink); font: 16px/1.6 var(--g-font); -webkit-font-smoothing: antialiased; }
+a { color: var(--g-accent); }
+.g-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 20px; background: rgba(251,251,253,.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--g-hair); }
+.g-top a { color: var(--g-ink); text-decoration: none; }
+.g-top .g-brand { font-weight: 700; margin-right: auto; }
+.g-top nav { display: flex; gap: 14px; font-size: 14px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.g-top nav a { color: var(--g-ink2); } .g-top nav a[aria-current] { color: var(--g-ink); font-weight: 600; }
+.g-wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.g-hero { padding: 56px 0 24px; }
+.g-hero h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.02em; }
+.g-hero p { margin: 0; max-width: 760px; color: var(--g-ink2); font-size: 18px; }
+.g-styles { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); padding: 24px 0 64px; }
+.g-style { display: flex; flex-direction: column; border-radius: 18px; background: var(--g-card); border: 1px solid var(--g-hair); overflow: hidden; color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.g-style:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -12px rgba(0,0,0,.18); }
+.g-style img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; background: #eee; border-bottom: 1px solid var(--g-hair); }
+.g-style div { padding: 16px 18px 20px; }
+.g-style h2 { margin: 0 0 4px; font-size: 18px; }
+.g-style p { margin: 0; color: var(--g-ink2); font-size: 14px; }
+.g-style small { display: block; margin-top: 10px; color: var(--g-ink2); font-size: 12px; }
+.g-section { padding: 24px 0 8px; }
+.g-section > h2 { margin: 0 0 12px; font-size: 22px; }
+.g-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.g-btn { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--g-hair); background: #fff; color: var(--g-ink); font: 14px var(--g-font); text-decoration: none; cursor: pointer; }
+.g-btn[aria-pressed="true"], .g-btn.is-primary { background: var(--g-ink); color: #fff; border-color: var(--g-ink); }
+.g-frame { display: block; width: 100%; border: 1px solid var(--g-hair); border-radius: 14px; background: #fff; }
+.g-preview { margin-top: 12px; display: flex; justify-content: center; padding: 12px; border-radius: 18px; background: #eef0f3; }
+.g-preview iframe { height: 760px; transition: width .3s; }
+.g-tokens { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.g-tok { display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border: 1px solid var(--g-hair); border-radius: 999px; background: #fff; font: 12px var(--g-mono); color: var(--g-ink2); }
+.g-tok i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,.1); }
+.g-comp { margin: 18px 0 28px; padding: 18px; border: 1px solid var(--g-hair); border-radius: 18px; background: var(--g-card); }
+.g-comp header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.g-comp h3 { margin: 0; font-size: 17px; }
+.g-comp header p { margin: 2px 0 0; color: var(--g-ink2); font-size: 14px; max-width: 680px; }
+.g-comp iframe { min-height: 140px; }
+.g-code { margin: 12px 0 0; max-height: 420px; overflow: auto; padding: 14px; border-radius: 12px; background: #1c1d21; color: #e6e6e6; font: 12.5px/1.55 var(--g-mono); white-space: pre; }
+.g-code[hidden] { display: none; }
+.g-note { margin: 0 0 48px; padding: 14px 16px; border-radius: 12px; background: #fff8e6; border: 1px solid #f2e2b3; font-size: 14px; color: #6b5200; }
+.g-foot { padding: 24px 0 48px; color: var(--g-ink2); font-size: 13px; border-top: 1px solid var(--g-hair); }

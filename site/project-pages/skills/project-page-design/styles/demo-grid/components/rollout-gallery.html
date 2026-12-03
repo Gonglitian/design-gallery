@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rollout 画廊 + 筛选 Rollout gallery · demo-grid</title>
+<meta name="description" content="project-page-skills · demo-grid">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../../shared/base.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="dg-body">
+<main class="dg-main"><section class="dg-section" data-pp-filter data-pp-speed-scope>
+  <h2>全部 rollout · All rollouts</h2>
+  <div class="dg-toolbar">
+    <div class="pp-chips" role="group" aria-label="筛选 Filter">
+      <button type="button" data-filter="all" aria-pressed="true">全部 All</button>
+      <button type="button" data-filter="success" aria-pressed="false">成功 Success</button>
+      <button type="button" data-filter="failure" aria-pressed="false">失败 Failure</button>
+      <button type="button" data-filter="pick" aria-pressed="false">抓取 Pick</button>
+      <button type="button" data-filter="fold" aria-pressed="false">折叠 Fold</button>
+    </div>
+    <div class="pp-seg" role="group" aria-label="倍速 Speed"><button type="button" data-pp-speed="1" aria-pressed="true">1×</button><button type="button" data-pp-speed="2" aria-pressed="false">2×</button><button type="button" data-pp-speed="4" aria-pressed="false">4×</button></div>
+  </div>
+  <p class="dg-count">显示 <span data-pp-count>0</span> 段 · clips shown</p>
+  <div class="dg-wall">
+    <figure data-tags="success pick"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-1.jpg" aria-label="占位视频 1 · placeholder clip 1"><source data-src="../../../shared/assets/clip-1.webm" type="video/webm"><source data-src="../../../shared/assets/clip-1.mp4" type="video/mp4"></video><div class="pp-badges"><span class="pp-badge is-ok">成功 Success</span></div></div><figcaption>抓取 · Pick #1</figcaption></figure>
+    <figure data-tags="success fold"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-2.jpg" aria-label="占位视频 2 · placeholder clip 2"><source data-src="../../../shared/assets/clip-2.webm" type="video/webm"><source data-src="../../../shared/assets/clip-2.mp4" type="video/mp4"></video><div class="pp-badges"><span class="pp-badge is-ok">成功 Success</span></div></div><figcaption>折叠 · Fold #1</figcaption></figure>
+    <figure data-tags="failure pick"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-3.jpg" aria-label="占位视频 3 · placeholder clip 3"><source data-src="../../../shared/assets/clip-3.webm" type="video/webm"><source data-src="../../../shared/assets/clip-3.mp4" type="video/mp4"></video><div class="pp-badges"><span class="pp-badge is-bad">失败 Failure</span></div></div><figcaption>抓取 · Pick #2（滑落）</figcaption></figure>
+    <figure data-tags="success pick"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-4.jpg" aria-label="占位视频 4 · placeholder clip 4"><source data-src="../../../shared/assets/clip-4.webm" type="video/webm"><source data-src="../../../shared/assets/clip-4.mp4" type="video/mp4"></video><div class="pp-badges"><span class="pp-badge is-ok">成功 Success</span></div></div><figcaption>抓取 · Pick #3</figcaption></figure>
+    <figure data-tags="failure fold"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-2.jpg" aria-label="占位视频 2 · placeholder clip 2"><source data-src="../../../shared/assets/clip-2.webm" type="video/webm"><source data-src="../../../shared/assets/clip-2.mp4" type="video/mp4"></video><div class="pp-badges"><span class="pp-badge is-bad">失败 Failure</span></div></div><figcaption>折叠 · Fold #2（缠绕）</figcaption></figure>
+    <figure data-tags="success fold"><div class="pp-media"><video data-pp-video muted playsinline loop preload="none" poster="../../../shared/assets/clip-1.jpg" aria-label="占位视频 1 · placeholder clip 1"><source data-src="../../../shared/assets/clip-1.webm" type="video/webm"><source data-src="../../../shared/assets/clip-1.mp4" type="video/mp4"></video><div class="pp-badges"><span class="pp-badge is-ok">成功 Success</span></div></div><figcaption>折叠 · Fold #3</figcaption></figure>
+  </div>
+</section>
+</main>
+<script src="../../../shared/pp.js" defer></script>
+</body>
+</html>
