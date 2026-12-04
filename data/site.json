@@ -10,7 +10,40 @@
       "title": "Project Pages",
       "blurb": "Styles and components for robot-learning and academic project pages: teaser videos, multi-view sync players, rollout walls, before/after sliders, BibTeX blocks and full templates.",
       "adapter": "project-pages",
-      "status": "live"
+      "status": "live",
+      "unit": "styles"
+    },
+    {
+      "id": "homepages",
+      "title": "Homepages & Portfolios",
+      "blurb": "个人主页与作品集。左侧固定导航、论文卡悬停播放、经历时间线——可直接改成研究者主页。",
+      "adapter": "items",
+      "status": "live",
+      "unit": "templates"
+    },
+    {
+      "id": "landing-pages",
+      "title": "Landing Pages",
+      "blurb": "页面设计与落地页。深色精密科技风格：命令面板、Bento 布局、changelog。",
+      "adapter": "items",
+      "status": "live",
+      "unit": "templates"
+    },
+    {
+      "id": "interactive",
+      "title": "Interactive Explainers",
+      "blurb": "交互与可视化讲解。滚动驱动的方法原理页：sticky 图、逐步推进、自绘 SVG。",
+      "adapter": "items",
+      "status": "live",
+      "unit": "templates"
+    },
+    {
+      "id": "web-apps",
+      "title": "Web Apps & Design Systems",
+      "blurb": "Web App 与设计系统。可交互组件墙、三栏文档、实时主题面板（需较新的浏览器以支持 color-mix）。",
+      "adapter": "items",
+      "status": "live",
+      "unit": "templates"
     }
   ]
 }

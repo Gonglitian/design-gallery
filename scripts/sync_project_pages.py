@@ -36,6 +36,8 @@ def main():
     if not (src / "gallery" / "manifest.js").exists():
         sys.exit(f"{src}/gallery/manifest.js not found")
     DEST.mkdir(parents=True, exist_ok=True)
+    # Only replace gallery/, skills/, docs/, NOTICE.md, LICENSE.
+    # Leave extra-items.json, ASSETS.md, and any extra style folders (e.g. g1-nerfies-plus/) alone.
     for p in PARTS:
         if (src / p).is_dir():
             shutil.rmtree(DEST / p, ignore_errors=True)

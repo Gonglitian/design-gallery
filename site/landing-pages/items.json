@@ -1,0 +1,28 @@
+[
+  {
+    "title": "Dark Precision",
+    "zh": "深色精密科技落地页",
+    "desc": "近黑底、发丝边框、微光渐变；首屏是可键盘操作的命令面板 demo，下面是 Bento 区块与 changelog。",
+    "href": "dark-precision/",
+    "thumb": "dark-precision/thumb.webp",
+    "meta": "command palette · bento grid · hover glow · changelog",
+    "links": [
+      {
+        "label": "Open template",
+        "href": "dark-precision/"
+      },
+      {
+        "label": "README",
+        "href": "dark-precision/README.md"
+      }
+    ],
+    "fits": [
+      "开源代码库/工具/数据平台的门面",
+      "实验室产品化 demo"
+    ],
+    "unfits": [
+      "长文阅读",
+      "需要温暖亲和感的科普"
+    ]
+  }
+]

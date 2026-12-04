@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Name — Research Showcase Template (G1 · Nerfies++)</title>
+<meta name="description" content="A zero-build research project page template: video hero, collapsible authors, highlight cards, question-style chapters, comparison table, quickstart and BibTeX.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- SLOT: mini-nav（滚过 Hero 后出现） -->
+<header class="mini" id="mini" aria-label="Section navigation">
+  <div class="wrap">
+    <strong>Project Name</strong>
+    <nav>
+      <a href="#highlights">Highlights</a><a href="#q1">Unseen objects</a><a href="#q2">Data</a><a href="#q3">Recovery</a><a href="#compare">Comparison</a><a href="#start">Quickstart</a><a href="#faq">FAQ</a><a href="#cite">Cite</a>
+    </nav>
+  </div>
+</header>
+
+<!-- SLOT: hero（data-variant="video" | "brand"） -->
+<header class="hero" id="top" data-variant="video">
+  <video id="heroVideo" muted loop playsinline preload="metadata" poster="assets/gen-tabletop-fold.webp" width="1280" height="720" aria-hidden="true">
+    <source src="assets/gen-tabletop-fold.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+    <span class="venue"><i aria-hidden="true"></i>Conference Name 20XX · Oral</span>
+    <h1>Project Name</h1>
+    <p class="sub">A one-sentence subtitle that states what the method does, for which robot, and why it matters. Replace with your own claim.</p>
+    <ul class="pills" aria-label="Paper links">
+      <li><a class="pill" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 1h5l4 4v10H4zM9 1v4h4" opacity=".9"/></svg>Paper</a></li>
+      <li><a class="pill ghost" href="#">arXiv</a></li>
+      <li><a class="pill ghost" href="#">Code</a></li>
+      <li><a class="pill ghost" href="#">Video</a></li>
+      <li><a class="pill ghost" href="#">Dataset</a></li>
+    </ul>
+  </div>
+  <button class="hero-toggle" id="heroToggle" aria-label="Pause background video" aria-pressed="false">❚❚</button>
+  <span class="speed">1× speed</span>
+</header>
+
+<main id="main">
+  <!-- SLOT: authors（前 N 位直接显示，其余放 details） -->
+  <section class="authors" aria-label="Authors">
+    <div class="wrap">
+      <ul>
+        <li><a href="#">Author One</a><sup>1*</sup></li>
+        <li><a href="#">Author Two</a><sup>1*</sup></li>
+        <li><a href="#">Author Three</a><sup>2</sup></li>
+        <li><a href="#">Author Four</a><sup>1</sup></li>
+        <li><a href="#">Author Five</a><sup>2</sup></li>
+        <li><a href="#">Author Six</a><sup>1</sup></li>
+      </ul>
+      <p class="affil"><sup>1</sup>Institution A &nbsp;·&nbsp; <sup>2</sup>Institution B &nbsp;·&nbsp; *Equal contribution</p>
+      <details class="more">
+        <summary>Show 12 more contributors</summary>
+        <ul>
+          <li>Author Seven</li><li>Author Eight</li><li>Author Nine</li><li>Author Ten</li><li>Author Eleven</li><li>Author Twelve</li>
+          <li>Author Thirteen</li><li>Author Fourteen</li><li>Author Fifteen</li><li>Author Sixteen</li><li>Author Seventeen</li><li>Author Eighteen</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- SLOT: TL;DR + 3 条结论卡 -->
+  <section class="block" id="highlights" aria-labelledby="h-hl">
+    <div class="wrap">
+      <p class="eyebrow" id="h-hl">TL;DR</p>
+      <p class="tldr rv">Write the one claim a reader should remember in about twenty-five words — the problem, the idea, and the evidence.</p>
+      <ul class="cards">
+        <li class="card rv"><b>0.0×</b><span class="tag">placeholder</span><p>First headline result, e.g. sample efficiency versus the strongest baseline.</p></li>
+        <li class="card rv"><b>00%</b><span class="tag">placeholder</span><p>Second result, e.g. success rate on held-out objects or scenes.</p></li>
+        <li class="card rv"><b>00 h</b><span class="tag">placeholder</span><p>Third result, e.g. how little real-world data the method needed.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLOT: chapter ×N —— 标题写成问题，正文回答，视频网格作证据 -->
+  <section class="block chapter" id="q1" aria-labelledby="h-q1">
+    <div class="wrap">
+      <p class="eyebrow">Question 01</p>
+      <h2 id="h-q1" class="rv">What happens when the robot meets an object it has never seen?</h2>
+      <div class="prose"><p>Answer the question in two or three sentences, then let the videos do the rest. Keep each clip short and label its playback speed so readers can judge real-time performance.</p></div>
+      <div class="vgrid">
+        <figure class="rv"><div class="vid"><video data-src="assets/gen-dexterous-hand-sm.mp4" muted loop playsinline preload="none" poster="assets/gen-dexterous-hand-800.webp" width="640" height="360" aria-label="Example clip: in-hand rotation"></video><span class="speed">1×</span></div><figcaption><strong>Task A.</strong> In-hand rotation (example clip).</figcaption></figure>
+        <figure class="rv"><div class="vid"><video data-src="assets/gen-mobile-kitchen-sm.mp4" muted loop playsinline preload="none" poster="assets/gen-mobile-kitchen-800.webp" width="640" height="360" aria-label="Example clip: place mug on shelf"></video><span class="speed">2×</span></div><figcaption><strong>Task B.</strong> Mobile placement (example clip).</figcaption></figure>
+        <figure class="rv"><div class="vid"><video data-src="assets/gen-sim-grid-sm.mp4" muted loop playsinline preload="none" poster="assets/gen-sim-grid-800.webp" width="640" height="360" aria-label="Example clip: parallel simulation"></video><span class="speed">4×</span></div><figcaption><strong>Task C.</strong> Parallel simulation (example clip).</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block chapter" id="q2" aria-labelledby="h-q2">
+    <div class="wrap">
+      <p class="eyebrow">Question 02</p>
+      <h2 id="h-q2" class="rv">How much real-world data does it actually need?</h2>
+      <div class="prose"><p>Use this chapter for your data story: collection setup, scale, and what changes as you add more. A single wide figure often works better than a grid here.</p></div>
+      <div class="vgrid" style="--cols:2">
+        <figure class="rv"><div class="vid"><img src="assets/lab-arm-component-800.webp" alt="Example photo: an industrial robot arm working on a small component in a lab cell" width="800" height="532" loading="lazy" decoding="async"></div><figcaption><strong>Setup.</strong> Example lab cell photo (CC BY 2.0, see footer).</figcaption></figure>
+        <figure class="rv"><div class="vid"><img src="assets/gen-sim-grid-800.webp" alt="Example render: many robot arms in a tiled simulation" width="800" height="450" loading="lazy" decoding="async"></div><figcaption><strong>Simulation.</strong> Example render (generated illustration).</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block chapter" id="q3" aria-labelledby="h-q3">
+    <div class="wrap">
+      <p class="eyebrow">Question 03</p>
+      <h2 id="h-q3" class="rv">Can it recover when things go wrong?</h2>
+      <div class="prose"><p>Failure and recovery clips build trust faster than success reels. Show a disturbance, then the correction, and say how often it happens.</p></div>
+      <div class="vgrid" style="--cols:2">
+        <figure class="rv"><div class="vid"><img src="assets/assay-arm-800.webp" alt="Example photo: a lab robot arm handling an assay plate" width="800" height="450" loading="lazy" decoding="async"></div><figcaption><strong>Disturbance.</strong> Example photo slot (public domain).</figcaption></figure>
+        <figure class="rv"><div class="vid"><img src="assets/conformal-gripper-800.webp" alt="Example photo: a conformal gripper made of many pins pressing around a pencil" width="800" height="532" loading="lazy" decoding="async"></div><figcaption><strong>Recovery.</strong> Example photo slot (public domain).</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLOT: comparison table（ours 行高亮；数值为占位） -->
+  <section class="block" id="compare" aria-labelledby="h-cmp">
+    <div class="wrap">
+      <p class="eyebrow">Comparison</p>
+      <h2 id="h-cmp" class="h2">How does it compare to prior methods?</h2>
+      <div class="tbl" role="region" aria-labelledby="h-cmp" tabindex="0">
+        <table>
+          <caption class="sr-only">Success rate by task (placeholder numbers)</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Task A</th><th scope="col">Task B</th><th scope="col">Task C</th><th scope="col">Average</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Baseline One</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">Baseline Two</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">Baseline Three</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr class="ours"><th scope="row" style="text-align:left">Project Name (ours)</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Fill in your own numbers. The highlighted row uses <code>--hl</code> from tokens.css.</p>
+    </div>
+  </section>
+
+  <!-- SLOT: quickstart -->
+  <section class="block" id="start" aria-labelledby="h-start">
+    <div class="wrap">
+      <p class="eyebrow">Quickstart</p>
+      <h2 id="h-start" class="h2">Try it in three commands</h2>
+      <div class="code">
+        <header><span>bash</span><button class="copy" data-copy="#qs">Copy</button></header>
+<pre id="qs"><code><span class="c"># 1. install</span>
+<span class="k">pip</span> install project-name
+<span class="c"># 2. download an example checkpoint</span>
+<span class="k">project-name</span> fetch --model example-small
+<span class="c"># 3. run the policy in simulation</span>
+<span class="k">project-name</span> eval --env example-task --episodes 10</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLOT: FAQ -->
+  <section class="block" id="faq" aria-labelledby="h-faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="h-faq" class="h2">Questions reviewers asked</h2>
+      <div class="faq">
+        <details><summary>What hardware is required?</summary><p>List the robot, cameras and compute. Link a bill of materials if you have one.</p></details>
+        <details><summary>Does it work without a simulator?</summary><p>Explain which parts need simulation and which can be trained purely from real data.</p></details>
+        <details><summary>What are the main failure modes?</summary><p>Be honest — readers trust pages that show limitations.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLOT: BibTeX -->
+  <section class="block" id="cite" aria-labelledby="h-cite">
+    <div class="wrap">
+      <p class="eyebrow">Citation</p>
+      <h2 id="h-cite" class="h2">BibTeX</h2>
+      <div class="code">
+        <header><span>bibtex</span><button class="copy" data-copy="#bib">Copy</button></header>
+<pre id="bib"><code>@inproceedings{author20xxproject,
+  title     = {Project Name: A Placeholder Title for Your Paper},
+  author    = {One, Author and Two, Author and Three, Author},
+  booktitle = {Conference Name},
+  year      = {20XX}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Template G1 · Nerfies++ — written from scratch for the design-research gallery. All names, venues and numbers are placeholders.</p>
+    <p>Images: hero, task clips and simulation render are AI-generated illustrations. Lab cell photo “Robot arm works on a small component in a lab setting” by <a href="https://commons.wikimedia.org/wiki/File:Robot_arm_works_on_a_small_component_in_a_lab_setting.jpg">Shixart1985</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, resized. Assay-plate photo: NIAID (public domain); pin gripper photo: Chris Gunn / NASA (public domain). Full list in <a href="../ASSETS.md">ASSETS.md</a>.</p>
+    <p><a href="../">← Back</a> · <a href="../../">Design Gallery</a></p>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

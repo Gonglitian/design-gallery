@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Nerfies++",
+    "zh": "G1 · 研究展示页",
+    "desc": "在大家熟悉的 Nerfies 骨架上加全屏视频首屏、作者折叠、三条结论卡和“问题式”章节，适合论文/项目页。",
+    "href": "g1-nerfies-plus/",
+    "thumb": "g1-nerfies-plus/thumb.webp",
+    "meta": "video hero · authors · highlight cards · compare table · BibTeX",
+    "links": [
+      {
+        "label": "Open template",
+        "href": "g1-nerfies-plus/"
+      },
+      {
+        "label": "README",
+        "href": "g1-nerfies-plus/README.md"
+      }
+    ],
+    "fits": [
+      "机器人/具身论文项目页",
+      "有真机或仿真视频素材",
+      "想比 Nerfies 更有冲击力、又不想做成营销页"
+    ],
+    "unfits": [
+      "没有像样视频的纯理论工作",
+      "需要多页文档的开源工具"
+    ]
+  }
+]

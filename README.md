@@ -1,7 +1,7 @@
 # Design Gallery
 
-Static site for the planned `design.litiangong.com`: a hub with one folder per category.
-First category: **Project Pages** (robot / academic project-page styles and components).
+Static site for [`design.litiangong.com`](https://design.litiangong.com): a hub with one folder per category.
+Live categories: **Project Pages**, **Homepages & Portfolios**, **Landing Pages**, **Interactive Explainers**, and **Web Apps & Design Systems**.
 Visual tokens mirror litiangong.com (Newsreader serif, Tufte paper colours, dark mode, 1023px column).
 
 No build tooling: Python 3 stdlib only. The generated output in `site/` is committed, so
@@ -21,6 +21,9 @@ site/                          deployable root (all paths relative)
   assets/                      shell.css, theme.js, favicon, Newsreader fonts
   project-pages/index.html     category page (generated from the gallery manifest)
   project-pages/gallery/ skills/ docs/ NOTICE.md LICENSE   synced from project-page-skills, do not hand-edit
+  project-pages/extra-items.json, g1-nerfies-plus/, ASSETS.md   hand-added; sync leaves these alone
+  homepages/ landing-pages/ interactive/ web-apps/            other categories (items.json + templates)
+  ASSETS.md                    image/video sources and CC BY credits
 ```
 
 ## Add a category
@@ -52,6 +55,7 @@ python3 scripts/sync_project_pages.py --src PATH
 Replaces `gallery/ skills/ docs/ NOTICE.md LICENSE` under `site/project-pages/`, adds a "← Design Gallery"
 pill to each gallery page, regenerates the category listing from `gallery/manifest.js` (new styles show up
 automatically; preview images are read from `docs/previews/<id>-desktop.png`), records the source commit.
+Hand-added styles live in `extra-items.json` and their own folders (e.g. `g1-nerfies-plus/`); the script does not delete those.
 Then run `python3 scripts/check_links.py`.
 
 The source repo also has `tools/export-site.sh`, which writes a root `index.html` that
@@ -63,9 +67,14 @@ Always use `scripts/sync_project_pages.py`. Directory links in the shell already
 
 ## Release checklist
 
-The site is `noindex` while unreleased (meta robots, `X-Robots-Tag` in `_headers`, `Disallow: /` in robots.txt).
-To release set `"noindex": false` in `data/site.json`, run `build.py`, commit.
+Indexing is controlled by `"noindex"` in `data/site.json` (currently `false` on the live site). Setting it to `true` adds meta robots, `X-Robots-Tag`, and `Disallow: /` after the next `build.py`.
 
 ## Preview locally
 
 `cd site && python3 -m http.server 8765`, open http://127.0.0.1:8765/.
+
+## Credits and what not to publish
+
+`ASSETS.md` (repo root and `site/ASSETS.md`) lists every example image and video. The CC BY 2.0 lab-cell photo is credited in the G1 Nerfies++ footer; do not remove that attribution.
+
+Do **not** copy research notes or third-party site screenshots into this repo: `/workspace/design-research/cases/`, `/workspace/design-research/shots/`, or `SUMMARY.md`. Only our own templates and their example assets belong on the public site.

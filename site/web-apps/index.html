@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Apps &amp; Design Systems · Design Gallery</title>
+<meta name="description" content="Web App 与设计系统。可交互组件墙、三栏文档、实时主题面板（需较新的浏览器以支持 color-mix）。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/shell.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body>
+<div class="page">
+<header class="dg-header">
+  <h1><a href="../">Design Gallery</a> <span class="crumb">/ Web Apps &amp; Design Systems</span></h1>
+  <div class="dg-links"><a class="btn" href="https://litiangong.com/">Litian Gong</a><span class="sep">/</span><a class="btn" href="https://github.com/Gonglitian">GitHub</a><span class="sep">/</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Light</button></div>
+</header>
+<main>
+<a class="back" href="../">&larr; All categories</a>
+<h2 style="margin-top:.5rem">Web Apps &amp; Design Systems</h2>
+<p class="lede">Web App 与设计系统。可交互组件墙、三栏文档、实时主题面板（需较新的浏览器以支持 color-mix）。</p>
+<div style="height:1.5rem"></div>
+<div class="grid"><article class="card">
+  <a class="card-link" href="docs-skill-site/" style="display:contents;color:inherit">
+  <div class="media"><img src="docs-skill-site/thumb.webp" alt="Docs / Skill Site preview" loading="lazy"></div>
+  </a>
+  <div class="card-body"><h3><a href="docs-skill-site/" style="color:inherit">Docs / Skill Site</a><span class="zh" lang="zh">文档 / 技能库站</span></h3>
+  <p class="desc" lang="zh">首屏是一面真实可交互的组件墙，下面是三栏文档；主题面板实时改主色、圆角、深浅色并导出 CSS 变量。</p><div class="meta">component wall · 3-col docs · theme panel · token export</div><div class="fit"><div class="y"><h4>适用</h4><ul><li>组件库/技能库/模板集合的文档</li><li>需要让别人一键换主题的设计系统</li></ul></div><div class="n"><h4>不适用</h4><ul><li>单页叙事</li><li>不需要文档结构的小项目</li></ul></div></div>
+  <div class="links"><a class="btn" href="docs-skill-site/">Open template</a><a class="btn" href="docs-skill-site/README.md">README</a></div></div>
+</article></div>
+</main>
+<footer class="dg-foot">&copy; Litian Gong &middot; <a href="https://litiangong.com/">litiangong.com</a> &middot; <a href="../ASSETS.md">Asset credits</a></footer>
+</div>
+<script src="../assets/theme.js"></script>
+</body>
+</html>

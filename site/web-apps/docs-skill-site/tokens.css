@@ -1,0 +1,39 @@
+/* Docs / Skill Site tokens —— Radix 12 级色阶语义 + shadcn 单一 --radius 派生
+   主题面板会在运行时改写 :root 上的 --accent / --radius / data-theme，并导出这些变量 */
+:root{
+  --font-sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --fs-12:.75rem;--fs-13:.8125rem;--fs-14:.875rem;--fs-16:1rem;--fs-18:1.125rem;--fs-24:1.5rem;--fs-hero:clamp(2.25rem,4.6vw,3.75rem);
+
+  /* —— 可调（主题面板） —— */
+  --accent:#4f46e5;
+  --radius:10px;
+
+  /* —— 派生（不要直接改） —— */
+  --accent-ink:#ffffff;
+  --accent-soft:color-mix(in oklab,var(--accent) 12%,var(--bg));
+  --accent-line:color-mix(in oklab,var(--accent) 35%,var(--bg));
+  --accent-text:color-mix(in oklab,var(--accent) 82%,var(--fg));
+  --r-sm:calc(var(--radius)*.6);--r-md:calc(var(--radius)*.8);--r-lg:var(--radius);--r-xl:calc(var(--radius)*1.4);--r-pill:9999px;
+
+  /* —— 中性色（亮） —— */
+  --bg:#ffffff;--bg-2:#f8f8fa;--bg-3:#f0f0f3;--line:#e4e4e9;--line-2:#d4d4db;
+  --fg:#17171c;--fg-2:#4a4a55;--fg-3:#62626e;         /* fg-3 on #fff ≈ 5.9:1 */
+  --ok:#116232;--warn:#9a5b00;--code-bg:#f6f6f8;
+  --shadow:0 1px 2px rgb(0 0 0/.05),0 8px 24px -12px rgb(0 0 0/.15);
+
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-12:48px;--s-16:64px;--s-24:96px;
+  --nav-w:248px;--toc-w:200px;--doc-w:720px;--header-h:56px;--gutter:clamp(16px,3vw,32px);
+  --ease:cubic-bezier(.4,0,.2,1);--dur:150ms;
+  --focus:0 0 0 2px var(--bg),0 0 0 4px var(--accent);
+  /* 断点：1280（显示右侧目录）/ 1024（显示左导航）/ 768（组件墙 3→2→1 列） */
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111114;--bg-2:#17171b;--bg-3:#1f1f25;--line:#2a2a31;--line-2:#3a3a43;
+  --fg:#ededf0;--fg-2:#b9b9c4;--fg-3:#9a9aa6;--ok:#4ade80;--warn:#fbbf24;--code-bg:#18181d;
+  --shadow:0 1px 2px rgb(0 0 0/.4),0 12px 32px -12px rgb(0 0 0/.6);
+  --accent-text:color-mix(in oklab,var(--accent) 50%,var(--fg));
+  --accent-soft:color-mix(in oklab,var(--accent) 22%,var(--bg));
+}
+@media (prefers-reduced-motion:reduce){:root{--dur:0ms}}

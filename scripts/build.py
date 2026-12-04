@@ -6,7 +6,8 @@ Cloudflare Pages needs no build step (output directory: site).
 
 Category content lives in site/<id>/. A category page is generated from an "adapter":
   - "project-pages": reads site/project-pages/gallery/manifest.js (synced from the
-    project-page-skills repo, see scripts/sync_project_pages.py)
+    project-page-skills repo, see scripts/sync_project_pages.py), then appends
+    site/project-pages/extra-items.json (hand-added styles; not overwritten by sync)
   - "items" (default): reads site/<id>/items.json, a list of
       {"title","zh"?,"desc","href","thumb"?,"meta"?,"links"?:[{"label","href"}]}
     with href/thumb relative to site/<id>/.
@@ -53,7 +54,7 @@ def page(depth, title, desc, body, crumb=None):
 <main>
 {body}
 </main>
-<footer class="dg-foot">&copy; {e(cfg['owner'])} &middot; <a href="{e(cfg['home_url'])}">litiangong.com</a></footer>
+<footer class="dg-foot">&copy; {e(cfg['owner'])} &middot; <a href="{e(cfg['home_url'])}">litiangong.com</a> &middot; <a href="{up}ASSETS.md">Asset credits</a></footer>
 </div>
 <script src="{up}assets/theme.js"></script>
 </body>
@@ -94,6 +95,9 @@ def adapter_project_pages(cat):
         items.append({"title": en, "zh": zh, "desc": s.get("desc", ""), "href": f"gallery/{s['id']}.html",
                       "thumb": thumb, "links": links,
                       "meta": f"{len(s.get('components', []))} components \u00b7 1 full template{extra}"})
+    extras = d / "extra-items.json"
+    if extras.exists():
+        items.extend(json.loads(extras.read_text("utf-8")))
     return items
 
 
@@ -117,12 +121,20 @@ def category_page(cat, items):
         media = f'<div class="media">{img(it["thumb"], it["title"] + " preview")}</div>' if it.get("thumb") else ""
         links = "".join(f'<a class="btn" href="{e(l["href"])}">{e(l["label"])}</a>' for l in it.get("links", []))
         meta = f'<div class="meta">{e(it["meta"])}</div>' if it.get("meta") else ""
+        fit = ""
+        if it.get("fits") or it.get("unfits"):
+            yes = "".join(f"<li>{e(x)}</li>" for x in it.get("fits") or [])
+            no = "".join(f"<li>{e(x)}</li>" for x in it.get("unfits") or [])
+            fit = '<div class="fit">'
+            if yes: fit += f'<div class="y"><h4>适用</h4><ul>{yes}</ul></div>'
+            if no: fit += f'<div class="n"><h4>不适用</h4><ul>{no}</ul></div>'
+            fit += "</div>"
         cards.append(f'''<article class="card">
   <a class="card-link" href="{e(it["href"])}" style="display:contents;color:inherit">
   {media}
   </a>
   <div class="card-body"><h3><a href="{e(it["href"])}" style="color:inherit">{e(it["title"])}</a>{zh}</h3>
-  <p class="desc" lang="zh">{e(it.get("desc", ""))}</p>{meta}
+  <p class="desc" lang="zh">{e(it.get("desc", ""))}</p>{meta}{fit}
   <div class="links">{links}</div></div>
 </article>''')
     grid = f'<div class="grid">{"".join(cards)}</div>' if cards else '<p class="empty">Nothing here yet.</p>'
@@ -143,7 +155,10 @@ def landing(cats):
         n = len(items)
         soon = c.get("status") == "soon"
         badge = '<span class="badge">coming soon</span>' if soon else ""
-        meta = "" if soon else f'<div class="meta">{n} {c.get("unit", "styles")}</div>'
+        unit = c.get("unit", "styles")
+        if n == 1 and unit.endswith("s"):
+            unit = unit[:-1]
+        meta = "" if soon else f'<div class="meta">{n} {unit}</div>'
         inner = f'''{media}<div class="text"><h3>{e(c["title"])}{badge}</h3>
   <p class="desc">{e(c.get("blurb", ""))}</p>{meta}</div>'''
         rows.append(f'<div class="cat soon">{inner}</div>' if soon

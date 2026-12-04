@@ -1,0 +1,28 @@
+[
+  {
+    "title": "Scrollytelling",
+    "zh": "滚动讲解 · 观测 → 策略 → 动作",
+    "desc": "左文右图，图 sticky；文字逐步推进时 SVG 图切换状态，两连杆机械臂沿“动作块”轨迹运动。",
+    "href": "scrollytelling/",
+    "thumb": "scrollytelling/thumb.webp",
+    "meta": "sticky figure · scroll steps · SVG · reduced-motion",
+    "links": [
+      {
+        "label": "Open template",
+        "href": "scrollytelling/"
+      },
+      {
+        "label": "README",
+        "href": "scrollytelling/README.md"
+      }
+    ],
+    "fits": [
+      "讲解方法原理（博客/论文补充页）",
+      "教学与科普"
+    ],
+    "unfits": [
+      "信息检索型页面",
+      "移动端为主且内容很长的叙事"
+    ]
+  }
+]

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Researcher Name — Researcher Home Template</title>
+<meta name="description" content="Two-column researcher homepage template with sticky identity, scroll-spy, hover-to-play paper cards and a logo timeline.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script>/* 在首帧前应用保存的主题，避免闪烁 */try{const t=localStorage.getItem('rh-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+  <!-- SLOT: identity -->
+  <header class="aside">
+    <div class="avatar" aria-hidden="true">RN</div>
+    <h1>Researcher Name</h1>
+    <p class="role">PhD Student · Robot Learning</p>
+    <p class="bio">One line on what you work on — for example, teaching robots new manipulation skills from a handful of demonstrations.</p>
+    <nav class="spy" aria-label="Sections">
+      <ol>
+        <li><a href="#about">About</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#more">More</a></li>
+      </ol>
+    </nav>
+    <ul class="social" aria-label="Links">
+      <li><a href="#" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
+      <li><a href="#" aria-label="Scholar profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></a></li>
+      <li><a href="#" aria-label="Code profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></svg></a></li>
+      <li><a href="#" aria-label="CV (PDF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg></a></li>
+      <li style="margin-left:auto"><button class="theme" id="theme" type="button" aria-pressed="false">Dark</button></li>
+    </ul>
+  </header>
+
+  <main id="main">
+    <!-- SLOT: about -->
+    <section id="about" class="about" aria-labelledby="s-about">
+      <h2 class="sh" id="s-about">About</h2>
+      <p>I am a <strong>PhD student at University Name</strong>, advised by <a href="#">Advisor Name</a>. My research sits between <strong>imitation learning</strong>, <strong>vision-language-action models</strong> and <strong>real-robot manipulation</strong>.</p>
+      <p>Replace this paragraph with two or three sentences: the question you care about, the kind of evidence you produce, and what you are looking for next (e.g. internships or collaborations).</p>
+    </section>
+
+    <!-- SLOT: news -->
+    <section id="news" aria-labelledby="s-news">
+      <h2 class="sh" id="s-news">News</h2>
+      <ul class="news">
+        <li><time datetime="20XX-12">Dec 20XX</time><span>Presenting <a href="#">Project Alpha</a> at Conference Name.</span></li>
+        <li><time datetime="20XX-09">Sep 20XX</time><span>Two papers accepted to Conference Name.</span></li>
+        <li><time datetime="20XX-06">Jun 20XX</time><span>Started a summer internship at Company Name.</span></li>
+      </ul>
+    </section>
+
+    <!-- SLOT: publications（.featured = 代表作高亮；data-video = 悬停播放的短视频） -->
+    <section id="publications" aria-labelledby="s-pub">
+      <h2 class="sh" id="s-pub">Selected Publications</h2>
+      <ul class="papers">
+        <li class="paper featured" data-video="assets/gen-tabletop-fold-sm.mp4">
+          <div class="thumb"><img src="assets/gen-tabletop-fold-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+          <div>
+            <h3><a href="#">Project Alpha: A Placeholder Title About Learning Deformable Manipulation</a></h3>
+            <p class="authors"><b>Researcher Name</b>, Author Two, Author Three</p>
+            <p class="venue">Conference Name 20XX <span class="badge">Oral</span></p>
+            <ul class="links"><li><a href="#">Paper</a></li><li><a href="#">Project</a></li><li><a href="#">Code</a></li></ul>
+          </div>
+        </li>
+        <li class="paper" data-video="assets/gen-mobile-kitchen-sm.mp4">
+          <div class="thumb"><img src="assets/gen-mobile-kitchen-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+          <div>
+            <h3><a href="#">Project Beta: Placeholder Title on Mobile Manipulation in Homes</a></h3>
+            <p class="authors">Author One, <b>Researcher Name</b>, Author Three</p>
+            <p class="venue">Conference Name 20XX</p>
+            <ul class="links"><li><a href="#">Paper</a></li><li><a href="#">Video</a></li></ul>
+          </div>
+        </li>
+        <li class="paper featured" data-video="assets/gen-dexterous-hand-sm.mp4">
+          <div class="thumb"><img src="assets/gen-dexterous-hand-800.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></div>
+          <div>
+            <h3><a href="#">Project Gamma: Placeholder Title on Dexterous In-Hand Reorientation</a></h3>
+            <p class="authors"><b>Researcher Name</b>, Author Two</p>
+            <p class="venue">Journal Name 20XX <span class="badge">Featured</span></p>
+            <ul class="links"><li><a href="#">Paper</a></li><li><a href="#">Project</a></li><li><a href="#">BibTeX</a></li></ul>
+          </div>
+        </li>
+        <li class="paper" data-video="assets/gen-sim-grid-sm.mp4">
+          <div class="thumb"><img src="assets/gen-sim-grid-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+          <div>
+            <h3><a href="#">Project Delta: Placeholder Title on Scalable Simulation Benchmarks</a></h3>
+            <p class="authors">Author One, Author Two, <b>Researcher Name</b></p>
+            <p class="venue">Workshop Name 20XX</p>
+            <ul class="links"><li><a href="#">Paper</a></li><li><a href="#">Code</a></li></ul>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SLOT: experience（.logo 可换成 <img>；背景色用机构色） -->
+    <section id="experience" aria-labelledby="s-exp">
+      <h2 class="sh" id="s-exp">Experience</h2>
+      <ol class="tl">
+        <li><span class="logo" style="background:#0f6b5f" aria-hidden="true">UN</span><div><h3>PhD in Computer Science</h3><p>University Name · Lab Name</p></div><time>20XX — now</time></li>
+        <li><span class="logo" style="background:#3b4a8c" aria-hidden="true">CN</span><div><h3>Research Intern</h3><p>Company Name · Robotics Team</p></div><time>Summer 20XX</time></li>
+        <li><span class="logo" style="background:#8a4b14" aria-hidden="true">IN</span><div><h3>Visiting Student</h3><p>Institute Name</p></div><time>20XX</time></li>
+        <li><span class="logo" style="background:#5b5f66" aria-hidden="true">UB</span><div><h3>B.Eng. in Engineering</h3><p>University B</p></div><time>20XX — 20XX</time></li>
+      </ol>
+    </section>
+
+    <!-- SLOT: misc -->
+    <section id="more" aria-labelledby="s-more">
+      <h2 class="sh" id="s-more">More</h2>
+      <div class="misc">
+        <div><h3>Service</h3><ul><li>Reviewer, Conference Name</li><li>Reviewer, Journal Name</li></ul></div>
+        <div><h3>Teaching</h3><ul><li>TA, Course Name</li><li>TA, Course Name</li></ul></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Template “Researcher Home” — written from scratch for the design-research gallery. Names and venues are placeholders; thumbnails are AI-generated illustrations.</p>
+      <p><a href="../">← Back</a> · <a href="../../">Design Gallery</a></p>
+    </footer>
+  </main>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>

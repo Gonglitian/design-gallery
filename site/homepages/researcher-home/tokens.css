@@ -1,0 +1,25 @@
+/* Researcher Home tokens —— 纸感浅色 + 墨绿强调；[data-theme="dark"] 为深色 slate 版本
+   扩展自 templates/research-page.tokens.css（hl 高亮、measure、ease-out） */
+:root{
+  --font-serif:"Newsreader","Source Serif 4",ui-serif,Georgia,"Times New Roman",serif;
+  --font-sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --fs-12:.75rem;--fs-13:.8125rem;--fs-14:.875rem;--fs-15:.9375rem;--fs-16:1rem;--fs-18:1.125rem;--fs-name:clamp(2.25rem,3.4vw,3rem);
+  --bg:#fbfaf7;--bg-2:#f3f1ea;--card:#ffffff;--line:#e6e2d8;
+  --ink:#1b1f24;--ink-2:#3f4650;--ink-3:#5f6670;      /* ink-3 on bg ≈ 5.6:1 */
+  --accent:#0f6b5f;--accent-soft:#e3f0ec;              /* accent on bg ≈ 6.1:1 */
+  --hl:#fff4c2;--hl-line:#ecd77a;
+  --r-sm:6px;--r:10px;--r-lg:14px;--r-pill:9999px;
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-12:48px;--s-16:64px;--s-24:96px;
+  --aside:380px;--main:640px;--page:1180px;--gutter:clamp(20px,4vw,48px);
+  --ease-out:cubic-bezier(.16,1,.3,1);--ease-std:cubic-bezier(.4,0,.2,1);--dur-1:150ms;--dur-2:280ms;
+  --focus:0 0 0 2px var(--bg),0 0 0 4px var(--accent);
+  /* 断点：1024（双栏→单栏）/ 640（论文卡缩略图换到上方） */
+}
+[data-theme="dark"]{
+  --bg:#0f172a;--bg-2:#131d33;--card:#162038;--line:#24314d;
+  --ink:#e6ebf3;--ink-2:#b4bfd0;--ink-3:#93a0b6;--accent:#5eead4;--accent-soft:rgb(94 234 212/.12);
+  --hl:rgb(250 204 21/.10);--hl-line:rgb(250 204 21/.45);
+  --focus:0 0 0 2px var(--bg),0 0 0 4px var(--accent);
+}
+@media (prefers-reduced-motion:reduce){:root{--dur-1:0ms;--dur-2:0ms}}

@@ -1,0 +1,28 @@
+[
+  {
+    "title": "Docs / Skill Site",
+    "zh": "文档 / 技能库站",
+    "desc": "首屏是一面真实可交互的组件墙，下面是三栏文档；主题面板实时改主色、圆角、深浅色并导出 CSS 变量。",
+    "href": "docs-skill-site/",
+    "thumb": "docs-skill-site/thumb.webp",
+    "meta": "component wall · 3-col docs · theme panel · token export",
+    "links": [
+      {
+        "label": "Open template",
+        "href": "docs-skill-site/"
+      },
+      {
+        "label": "README",
+        "href": "docs-skill-site/README.md"
+      }
+    ],
+    "fits": [
+      "组件库/技能库/模板集合的文档",
+      "需要让别人一键换主题的设计系统"
+    ],
+    "unfits": [
+      "单页叙事",
+      "不需要文档结构的小项目"
+    ]
+  }
+]

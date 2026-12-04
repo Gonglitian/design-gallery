@@ -1,0 +1,28 @@
+[
+  {
+    "title": "Researcher Home",
+    "zh": "研究者主页 · 双栏 sticky",
+    "desc": "左侧固定身份与 scroll-spy 导航，右侧论文卡悬停播放短片、代表作高亮，带 logo 列的经历时间线。",
+    "href": "researcher-home/",
+    "thumb": "researcher-home/thumb.webp",
+    "meta": "sticky aside · scroll-spy · hover-to-play · timeline · dark mode",
+    "links": [
+      {
+        "label": "Open template",
+        "href": "researcher-home/"
+      },
+      {
+        "label": "README",
+        "href": "researcher-home/README.md"
+      }
+    ],
+    "fits": [
+      "PhD/研究员个人主页",
+      "求职季（实习/教职）展示论文与经历"
+    ],
+    "unfits": [
+      "作品以大图为主的设计师作品集",
+      "论文少于 2 篇时右栏偏空"
+    ]
+  }
+]

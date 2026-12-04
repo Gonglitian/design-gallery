@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Name — Dark Precision Landing Template</title>
+<meta name="description" content="Dark, precise landing page template with hairline borders, soft glow, a working command palette demo and a bento feature grid.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><i aria-hidden="true"></i>Product Name</a>
+    <nav aria-label="Primary"><ul><li><a href="#features">Features</a></li><li><a href="#metrics">Metrics</a></li><li><a href="#changelog">Changelog</a></li><li><a href="#">Docs</a></li></ul></nav>
+    <div class="right"><a class="btn" href="#">Sign in</a><a class="btn primary" href="#">Get started</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- SLOT: hero -->
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="wrap">
+      <a class="announce" href="#changelog"><b>NEW</b>Example release v0.1 is out →</a>
+      <h1 id="h-hero">Ship robot policies like software.</h1>
+      <p class="lead">A placeholder product for fleet-scale robot learning: version checkpoints, replay episodes and roll out to hardware — all from one keyboard-first workspace.</p>
+      <div class="ctas"><a class="btn primary lg" href="#">Start building</a><a class="btn lg" href="#features">See how it works</a></div>
+
+      <!-- SLOT: command palette demo（ARIA combobox + listbox，可键盘操作） -->
+      <div class="palette" role="group" aria-label="Command palette demo">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="cmd" type="text" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-activedescendant="" placeholder="Type a command or search…" autocomplete="off" spellcheck="false">
+          <kbd>⌘K</kbd>
+        </div>
+        <div class="group"><h3 id="cmd-h">Suggestions</h3><ul class="opts" id="cmd-list" role="listbox" aria-labelledby="cmd-h"></ul></div>
+        <footer><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> run</span><span><kbd>esc</kbd> clear</span></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLOT: logo wall（纯文字占位，换成 SVG 灰度 logo） -->
+  <section class="logos" aria-label="Used by">
+    <div class="wrap">
+      <p>Trusted by placeholder teams everywhere</p>
+      <ul><li>Lab One</li><li>studio_two</li><li>Group Three</li><li>FOUR.AI</li><li>Lab Five</li><li>six/robotics</li></ul>
+    </div>
+  </section>
+
+  <!-- SLOT: bento -->
+  <section class="sec" id="features" aria-labelledby="h-feat">
+    <div class="wrap">
+      <span class="label">Features</span>
+      <h2 id="h-feat">Every episode, every checkpoint, one place.</h2>
+      <p class="sub">Five tiles, five sizes. Swap any tile body for your own screenshot, chart or snippet; the hairline border and hover glow come for free.</p>
+      <div class="bento">
+        <article class="tile t-a rv">
+          <h3>Episode replay</h3><p>Scrub through thousands of rollouts side by side and tag failures in one keystroke.</p>
+          <div class="shot"><img src="assets/gen-sim-grid-800.webp" alt="Example render: grid of simulated robot arms used as an episode replay preview" width="800" height="450" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="tile t-b rv">
+          <h3>Live telemetry</h3><p>Success rate across the fleet, streamed.</p>
+          <svg class="spark" viewBox="0 0 300 110" preserveAspectRatio="none" role="img" aria-label="Illustrative rising line chart">
+            <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ad6b0" stop-opacity=".35"/><stop offset="1" stop-color="#4ad6b0" stop-opacity="0"/></linearGradient></defs>
+            <path class="area" d="M0 95 L30 88 L60 90 L90 76 L120 80 L150 62 L180 66 L210 48 L240 40 L270 30 L300 18 L300 110 L0 110Z"/>
+            <path class="line" d="M0 95 L30 88 L60 90 L90 76 L120 80 L150 62 L180 66 L210 48 L240 40 L270 30 L300 18"/>
+          </svg>
+        </article>
+        <article class="tile t-c rv">
+          <h3>Policy diff</h3><p>Config changes reviewed like code.</p>
+<pre class="diff"><span class="del">- action_horizon: 8</span><span class="add">+ action_horizon: 16</span>  obs: [rgb_wrist, rgb_front]
+<span class="del">- lr: 3e-4</span><span class="add">+ lr: 1e-4</span></pre>
+        </article>
+        <article class="tile t-d rv">
+          <h3>Fleet status</h3><p>Each square is a robot (illustrative).</p>
+          <div class="dots" aria-hidden="true"></div>
+        </article>
+        <article class="tile t-e rv">
+          <h3>Keyboard-first</h3><p>Everything is one shortcut away.</p>
+          <div class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd><kbd>G</kbd><kbd>R</kbd></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLOT: metrics（占位数值） -->
+  <section class="sec" id="metrics" aria-labelledby="h-met">
+    <div class="wrap">
+      <span class="label">Metrics</span>
+      <h2 id="h-met">Numbers go here.</h2>
+      <p class="sub">Placeholder values — replace with real, sourced figures or remove the strip.</p>
+      <div class="metrics">
+        <div><b>00k</b><span>episodes indexed</span></div>
+        <div><b>0.0×</b><span>faster iteration</span></div>
+        <div><b>00</b><span>robot types</span></div>
+        <div><b>00 ms</b><span>median search</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLOT: changelog -->
+  <section class="sec" id="changelog" aria-labelledby="h-log">
+    <div class="wrap">
+      <span class="label">Changelog</span>
+      <h2 id="h-log">Shipping, weekly.</h2>
+      <ul class="log">
+        <li><time>20XX-12-01</time><span><strong>Checkpoint compare</strong> — side-by-side metrics for any two runs.</span><span class="tag">feature</span></li>
+        <li><time>20XX-11-24</time><span><strong>Teleop sessions</strong> — open a session straight from a failed episode.</span><span class="tag">feature</span></li>
+        <li><time>20XX-11-17</time><span><strong>Faster search</strong> — index rebuilt for large datasets.</span><span class="tag">perf</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="h-cta">
+    <div class="wrap">
+      <h2 id="h-cta">Built for teams that move fast.</h2>
+      <div class="ctas"><a class="btn primary lg" href="#">Get started</a><a class="btn lg" href="#">Talk to us</a></div>
+    </div>
+  </section>
+</main>
+<footer class="site"><div class="wrap">Template “Dark Precision” — written from scratch for the design-research gallery. Product, teams and numbers are placeholders; the replay preview is an AI-generated illustration. <a href="../">← Back</a> · <a href="../../">Design Gallery</a></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
