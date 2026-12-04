@@ -3,7 +3,7 @@
   "owner": "Litian Gong",
   "home_url": "https://litiangong.com/",
   "tagline": "A small, growing collection of design references and reusable components I use when building things: project pages, apps and more. Each category is a self-contained set of styles you can open, copy and adapt.",
-  "noindex": true,
+  "noindex": false,
   "categories": [
     {
       "id": "project-pages",

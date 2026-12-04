@@ -1,7 +1,6 @@
 /*
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
-  X-Robots-Tag: noindex, nofollow
 
 /assets/*
   Cache-Control: public, max-age=14400
